@@ -536,7 +536,6 @@ HAND_OWNED = (
     "asn1wire",
     "techlinekit",
     "spswire",
-    "rdpkit",
     "ctapkit",
     "webauthnkit",
     "projecthub",
@@ -579,6 +578,7 @@ RUST_OWNED = (
     "gmdiag",
     "spskit",
     "vcikit",
+    "rdpkit",
 )
 # Where a project keeps rows besides its matrix file: glob patterns relative to the project directory. The
 # matrix file then holds only what spans the fragments. A project absent here has one matrix file.
