@@ -536,6 +536,9 @@ HAND_OWNED = (
     "asn1wire",
     "techlinekit",
     "spswire",
+    "rdpkit",
+    "ctapkit",
+    "webauthnkit",
     "projecthub",
 )
 

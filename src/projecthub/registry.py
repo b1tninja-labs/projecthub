@@ -131,6 +131,34 @@ EXTRA: dict[
         "PORTFOLIO.md s5, 2026-11-16; requested name, one keystroke from live trust and vtrust",
         ("archivekit", "plistwire", "aeawire", "udifwire", "apfswire", "img4wire"),
     ),
+    # The RDP, CTAP and WebAuthn kits are plan directories (2026-12-02): each is built from the published
+    # specifications, read through primarysource, and none is sequenced, so all three are untiered (0, 0) and
+    # carry no dependency arrow. An arrow means "cannot deliver behaviour without"; whether webauthnkit
+    # needs ctapkit, or either needs asn1core, is an open decision in each ROADMAP.md, not an arrow yet.
+    "rdpkit": (
+        "Plan",
+        0,
+        0,
+        "rdpkit",
+        "a headless Remote Desktop Protocol client built from the Microsoft Open Specifications: Enhanced Session transport, a screenshot and input, and the WebAuthn, USB and clipboard channels",
+        "PORTFOLIO.md s5, 2026-12-02; requested name, one keystroke from live cdpkit, dpkit, rdkit, repkit and rtpkit",
+    ),
+    "ctapkit": (
+        "Plan",
+        0,
+        0,
+        "ctapkit",
+        "a FIDO CTAP2 client and a virtual authenticator, built from the FIDO Alliance specifications",
+        "PORTFOLIO.md s5, 2026-12-02; requested name, one keystroke from live capkit, chapkit, crapkit and tapkit",
+    ),
+    "webauthnkit": (
+        "Plan",
+        0,
+        0,
+        "webauthnkit",
+        "relying-party verification of Web Authentication ceremonies, built from the W3C specification",
+        "PORTFOLIO.md s5, 2026-12-02; name free, no live one-keystroke neighbour",
+    ),
     "iso9660": (
         "Library",
         0,
