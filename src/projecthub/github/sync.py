@@ -34,6 +34,7 @@ Usage:
     projecthub sync                              # every synced project, plan only
     projecthub sync --project pkix --apply
     projecthub sync --check
+    projecthub sync --project pkix --apply --retire   # also retire issues whose row is gone
 """
 
 from __future__ import annotations
@@ -61,6 +62,9 @@ from projecthub.data import PROJECTS
 
 MARKER = "<!-- roadmap:{} -->"
 MARKER_RE = re.compile(r"<!-- roadmap:(\S+) -->")
+# What `--retire` rewrites a marker to. MARKER_RE does not match it, so a retired issue is no longer read as
+# belonging to any row.
+RETIRED = "<!-- roadmap-retired:{} -->"
 STATUSES = {
     "[ok]": ("status:done", "close"),
     "[x]": ("status:done", "close"),
@@ -724,6 +728,7 @@ def sync_one(
     root: pathlib.Path,
     matrix: pathlib.Path | None = None,
     files: tuple[pathlib.Path, ...] | None = None,
+    retire: bool = False,
 ) -> int:
     """One project: file what is missing, bring open issues up to date, close what is done, report drift.
 
@@ -841,7 +846,77 @@ def sync_one(
             )
         finally:
             file.unlink(missing_ok=True)
+    if retire:
+        if broken:
+            # A row that failed to parse would read as "no longer a row" and lose its live issue.
+            print(
+                f"{name}: {len(broken)} line(s) look like rows but do not parse, so no issue is retired "
+                "for this project; fix them, then re-run",
+                file=sys.stderr,
+            )
+            return 1
+        retire_orphans(name, home, {row["name"] for row in rows}, have, apply)
     return 0
+
+
+def retire_orphans(
+    name: str,
+    home: str,
+    names: set[str],
+    have: dict[str, dict[str, object]],
+    apply: bool,
+) -> None:
+    """Close, with a comment, and un-mark every issue whose row no longer exists.
+
+    Closing comes first and the marker is rewritten second, so a run that dies between the two leaves an
+    issue that is still found as an orphan and is finished by the next run. Rewriting first would leave an
+    open issue nothing can find again.
+    """
+    for key, item in sorted(have.items()):
+        if key in names:
+            continue
+        number = str(item["number"])
+        PACER.where = f"{name} retire {key}"
+        print(f"    {key:<34} retire issue #{number} (no row carries this id)")
+        if state_of(item) == "OPEN":
+            run(
+                [
+                    "gh",
+                    "issue",
+                    "close",
+                    number,
+                    "--repo",
+                    home,
+                    "--comment",
+                    f"Retired by projecthub sync --retire: no row `{key}` remains in the {name} matrix "
+                    "(removed or renamed). The marker was renamed so this issue is no longer matched.",
+                ],
+                apply,
+            )
+        file = pathlib.Path(tempfile.gettempdir()) / f"{name}-roadmap-{key}.retire.md"
+        file.write_text(
+            str(item.get("body", "")).replace(
+                MARKER.format(key), RETIRED.format(key), 1
+            ),
+            encoding="utf-8",
+            newline="\n",
+        )
+        try:
+            run(
+                [
+                    "gh",
+                    "issue",
+                    "edit",
+                    number,
+                    "--repo",
+                    home,
+                    "--body-file",
+                    str(file),
+                ],
+                apply,
+            )
+        finally:
+            file.unlink(missing_ok=True)
 
 
 def update_issue(
@@ -920,6 +995,12 @@ def _main(argv: list[str] | None = None) -> int:
         "--check", action="store_true", help="CI mode: report drift, write nothing"
     )
     parser.add_argument(
+        "--retire",
+        action="store_true",
+        help="with --apply: close, with a comment, and un-mark issues whose row no longer exists "
+        "(default: plan only)",
+    )
+    parser.add_argument(
         "--root",
         default=paths.env("ROOT", "D:/code"),
         help="directory the project checkouts live in (PROJECTHUB_ROOT in CI)",
@@ -951,6 +1032,8 @@ def _main(argv: list[str] | None = None) -> int:
         )
     if args.apply and args.check:
         parser.error("--apply and --check are exclusive: --check writes nothing")
+    if args.retire and args.check:
+        parser.error("--retire and --check are exclusive: --check writes nothing")
     if not 0 < args.per_minute <= GITHUB_PER_MINUTE:
         parser.error(f"--per-minute must be between 1 and {GITHUB_PER_MINUTE}")
     if not 0 < args.per_hour <= GITHUB_PER_HOUR:
@@ -972,6 +1055,7 @@ def _main(argv: list[str] | None = None) -> int:
                 root,
                 target.matrix,
                 target.files or None,
+                args.retire,
             )
         except BudgetExhausted as error:
             print(
