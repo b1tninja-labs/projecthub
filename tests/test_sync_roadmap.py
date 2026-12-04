@@ -120,10 +120,12 @@ class FakeGh:
         self.fail_issues, self.fail_milestones = fail_issues, fail_milestones
         self.writes: list[list[str]] = []
         self.seen: dict[str, object] = {}
+        self.calls: list[list[str]] = []
 
     def __call__(self, argv, **kwargs):
         self.seen.update(kwargs)
         args = list(argv[1:])
+        self.calls.append(args)
         if args[:2] == ["repo", "view"]:
             return Done('{"name": "r"}')
         if args[:2] == ["issue", "list"]:
@@ -535,3 +537,40 @@ def test_every_drift_line_names_its_project(project, fake, capsys):
     fake.fail_issues = True
     s.sync_one("demo", "o/demo", False, True, project)
     assert capsys.readouterr().err.strip().startswith("demo: DRIFT: could not read")
+
+
+def _two_project_tree(tmp_path: pathlib.Path) -> pathlib.Path:
+    for name in ("demo", "other"):
+        (tmp_path / name / "tests").mkdir(parents=True)
+        (tmp_path / name / "ROADMAP.md").write_text(ROADMAP, encoding="utf-8")
+    return tmp_path
+
+
+def _issue_reads(fake: FakeGh) -> int:
+    return len([c for c in fake.calls if c[:2] == ["issue", "list"]])
+
+
+def test_the_shared_issue_repository_is_read_once_per_run(tmp_path, fake, monkeypatch):
+    monkeypatch.setattr(s, "ISSUE_REPO", "o/portfolio")
+    root = _two_project_tree(tmp_path)
+    args = ["--check", "--root", str(root), "--project", "demo", "--project", "other"]
+    s.main(args)
+    assert _issue_reads(fake) == 1
+    assert s._READS is None, "the cache must not outlive the run"
+    s.main(args)
+    assert _issue_reads(fake) == 2, "a second run reads afresh"
+
+
+def test_a_failed_shared_read_is_not_cached_and_stops_every_project(
+    tmp_path, fake, monkeypatch, capsys
+):
+    monkeypatch.setattr(s, "ISSUE_REPO", "o/portfolio")
+    fake.fail_issues = True
+    root = _two_project_tree(tmp_path)
+    code = s.main(
+        ["--check", "--root", str(root), "--project", "demo", "--project", "other"]
+    )
+    assert code == 1
+    err = capsys.readouterr().err
+    assert "demo: DRIFT: could not read" in err
+    assert "other: DRIFT: could not read" in err

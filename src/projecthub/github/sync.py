@@ -225,17 +225,21 @@ def _json_list(text: str, what: str) -> list[dict[str, object]]:
     return items
 
 
-def existing(
-    repo: str, network: bool = True, limit: int = ISSUE_LIMIT, project: str = ""
-) -> dict[str, dict[str, object]]:
-    """Issues keyed by their marker, read from the API rather than remembered locally.
+# Issue lists already read in this run, keyed by (repo, limit). `main` switches it on and clears it; outside
+# a run it is None and every call reads afresh. It lives in this process only and is never written to disk.
+_READS: dict[tuple[str, int], list[dict[str, object]]] | None = None
+
+
+def read_issues(repo: str, limit: int = ISSUE_LIMIT) -> list[dict[str, object]]:
+    """Every issue of `repo`, once per run when caching is on.
 
     Raises ReadError when the read fails or returns `limit` issues, since a list cut off at the limit is
-    indistinguishable from a complete one and would file a duplicate of every issue past the cut. When two
-    issues carry one marker the open one wins, so a stray duplicate cannot hide a live issue.
+    indistinguishable from a complete one. Only a complete read is remembered, so a failed or possibly
+    truncated one is raised again for the next project instead of being served from the cache.
     """
-    if not network:
-        return {}
+    key = (repo, limit)
+    if _READS is not None and key in _READS:
+        return _READS[key]
     out = read(
         [
             "issue",
@@ -256,6 +260,22 @@ def existing(
         raise ReadError(
             f"{repo} returned {len(items)} issues, the read limit, so the list may be truncated"
         )
+    if _READS is not None:
+        _READS[key] = items
+    return items
+
+
+def existing(
+    repo: str, network: bool = True, limit: int = ISSUE_LIMIT, project: str = ""
+) -> dict[str, dict[str, object]]:
+    """Issues keyed by their marker, read from the API rather than remembered locally.
+
+    Raises ReadError as `read_issues` does. When two issues carry one marker the open one wins, so a stray
+    duplicate cannot hide a live issue.
+    """
+    if not network:
+        return {}
+    items = read_issues(repo, limit)
     by_key: dict[str, dict[str, object]] = {}
     for item in items:
         if project and not owned_by(str(item.get("title", "")), project):
@@ -869,6 +889,16 @@ def update_issue(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the sync with the issue lists read once per run, whatever the number of projects."""
+    global _READS
+    _READS = {}
+    try:
+        return _main(argv)
+    finally:
+        _READS = None
+
+
+def _main(argv: list[str] | None = None) -> int:
     global PACER
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
