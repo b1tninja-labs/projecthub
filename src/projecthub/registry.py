@@ -131,6 +131,36 @@ EXTRA: dict[
         "PORTFOLIO.md s5, 2026-11-16; requested name, one keystroke from live trust and vtrust",
         ("archivekit", "plistwire", "aeawire", "udifwire", "apfswire", "img4wire"),
     ),
+    # The RDP, CTAP and WebAuthn kits were registered as plan directories (2026-12-02); rdpkit became a Rust
+    # crate the same day (RUST_OWNED), ctapkit and webauthnkit stay plans: each is built from the published
+    # specifications, read through primarysource, and none is sequenced, so all three are untiered (0, 0) and
+    # carry no dependency arrow. An arrow means "cannot deliver behaviour without"; whether webauthnkit
+    # needs ctapkit, or either needs asn1core, is an open decision in each ROADMAP.md, not an arrow yet.
+    "rdpkit": (
+        "Library",
+        0,
+        0,
+        "rdpkit",
+        "an offline Remote Desktop Protocol codec in Rust, built from the Microsoft Open Specifications and the ITU recommendations under them: TPKT and X.224 connection request and confirm today, with MCS, capabilities, input, channels and the WebAuthn and USB redirection PDUs planned; no I/O in the core, no third-party RDP library wrapped, publish = false",
+        "PORTFOLIO.md s3 (registered as a plan directory 2026-12-02, a Rust crate the same day; https://github.com/b1tninja-labs/rdpkit); requested name, one keystroke from live cdpkit, dpkit, rdkit, repkit and rtpkit",
+        (),
+    ),
+    "ctapkit": (
+        "Plan",
+        0,
+        0,
+        "ctapkit",
+        "a FIDO CTAP2 client and a virtual authenticator, built from the FIDO Alliance specifications",
+        "PORTFOLIO.md s5, 2026-12-02; requested name, one keystroke from live capkit, chapkit, crapkit and tapkit",
+    ),
+    "webauthnkit": (
+        "Plan",
+        0,
+        0,
+        "webauthnkit",
+        "relying-party verification of Web Authentication ceremonies, built from the W3C specification",
+        "PORTFOLIO.md s5, 2026-12-02; name free, no live one-keystroke neighbour",
+    ),
     "iso9660": (
         "Library",
         0,
