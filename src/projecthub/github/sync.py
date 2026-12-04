@@ -753,7 +753,7 @@ def sync_one(
     except ReadError as error:
         if check:
             print(f"{name}: 1 drift", file=sys.stdout)
-            print(f"    DRIFT: {error}", file=sys.stderr)
+            print(f"    {name}: DRIFT: {error}", file=sys.stderr)
             return 1 + len(broken)
         print(f"{name}: {error}; nothing written for this project", file=sys.stderr)
         return 1
@@ -761,7 +761,7 @@ def sync_one(
     print(f"{name}: {len(rows)} rows, {len(have)} marked issues, {len(drift)} drift")
     if check:
         for line in drift + broken:
-            print(f"    DRIFT: {line}", file=sys.stderr)
+            print(f"    {name}: DRIFT: {line}", file=sys.stderr)
         return len(drift) + len(broken)
 
     creating = [row for row in open_rows if row["name"] not in have]

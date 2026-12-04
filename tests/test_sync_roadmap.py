@@ -525,3 +525,13 @@ def test_a_row_with_no_spec_and_no_summary_gets_a_title_with_no_dangling_colon()
         sync.issue_title("pkix", {"title": "a.b()", "spec": "RFC 5280"}, "")
         == "[pkix] a.b(): RFC 5280"
     )
+
+
+def test_every_drift_line_names_its_project(project, fake, capsys):
+    fake.issues = [issue("a.one", 1, "CLOSED", "M1 - first slice")]
+    s.sync_one("demo", "o/demo", False, True, project)
+    lines = [x for x in capsys.readouterr().err.splitlines() if "DRIFT" in x]
+    assert lines and all(x.strip().startswith("demo: DRIFT: ") for x in lines)
+    fake.fail_issues = True
+    s.sync_one("demo", "o/demo", False, True, project)
+    assert capsys.readouterr().err.strip().startswith("demo: DRIFT: could not read")
