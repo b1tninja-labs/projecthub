@@ -120,10 +120,12 @@ class FakeGh:
         self.fail_issues, self.fail_milestones = fail_issues, fail_milestones
         self.writes: list[list[str]] = []
         self.seen: dict[str, object] = {}
+        self.calls: list[list[str]] = []
 
     def __call__(self, argv, **kwargs):
         self.seen.update(kwargs)
         args = list(argv[1:])
+        self.calls.append(args)
         if args[:2] == ["repo", "view"]:
             return Done('{"name": "r"}')
         if args[:2] == ["issue", "list"]:
@@ -525,3 +527,123 @@ def test_a_row_with_no_spec_and_no_summary_gets_a_title_with_no_dangling_colon()
         sync.issue_title("pkix", {"title": "a.b()", "spec": "RFC 5280"}, "")
         == "[pkix] a.b(): RFC 5280"
     )
+
+
+def test_every_drift_line_names_its_project(project, fake, capsys):
+    fake.issues = [issue("a.one", 1, "CLOSED", "M1 - first slice")]
+    s.sync_one("demo", "o/demo", False, True, project)
+    lines = [x for x in capsys.readouterr().err.splitlines() if "DRIFT" in x]
+    assert lines and all(x.strip().startswith("demo: DRIFT: ") for x in lines)
+    fake.fail_issues = True
+    s.sync_one("demo", "o/demo", False, True, project)
+    assert capsys.readouterr().err.strip().startswith("demo: DRIFT: could not read")
+
+
+def _two_project_tree(tmp_path: pathlib.Path) -> pathlib.Path:
+    for name in ("demo", "other"):
+        (tmp_path / name / "tests").mkdir(parents=True)
+        (tmp_path / name / "ROADMAP.md").write_text(ROADMAP, encoding="utf-8")
+    return tmp_path
+
+
+def _issue_reads(fake: FakeGh) -> int:
+    return len([c for c in fake.calls if c[:2] == ["issue", "list"]])
+
+
+def test_the_shared_issue_repository_is_read_once_per_run(tmp_path, fake, monkeypatch):
+    monkeypatch.setattr(s, "ISSUE_REPO", "o/portfolio")
+    root = _two_project_tree(tmp_path)
+    args = ["--check", "--root", str(root), "--project", "demo", "--project", "other"]
+    s.main(args)
+    assert _issue_reads(fake) == 1
+    assert s._READS is None, "the cache must not outlive the run"
+    s.main(args)
+    assert _issue_reads(fake) == 2, "a second run reads afresh"
+
+
+def test_a_failed_shared_read_is_not_cached_and_stops_every_project(
+    tmp_path, fake, monkeypatch, capsys
+):
+    monkeypatch.setattr(s, "ISSUE_REPO", "o/portfolio")
+    fake.fail_issues = True
+    root = _two_project_tree(tmp_path)
+    code = s.main(
+        ["--check", "--root", str(root), "--project", "demo", "--project", "other"]
+    )
+    assert code == 1
+    err = capsys.readouterr().err
+    assert "demo: DRIFT: could not read" in err
+    assert "other: DRIFT: could not read" in err
+
+
+# ---------------------------------------------------------------------------------------------- retire
+
+
+def _orphans():
+    return [issue("a.gone", 9, "OPEN"), issue("a.old", 10, "CLOSED")]
+
+
+def _retire_writes(fake):
+    return [w for w in fake.writes if len(w) > 2 and w[2] in ("9", "10")]
+
+
+def test_retire_is_a_plan_without_apply(project, fake, capsys):
+    fake.issues = _orphans()
+    s.sync_one("demo", "o/demo", False, False, project, retire=True)
+    assert fake.writes == []
+    assert "retire issue #9" in capsys.readouterr().out
+
+
+def test_without_retire_an_orphan_is_left_alone(project, fake):
+    fake.issues = _orphans()
+    s.sync_one("demo", "o/demo", True, False, project)
+    assert _retire_writes(fake) == []
+
+
+def test_retire_with_apply_closes_with_a_comment_then_renames_the_marker(
+    project, fake, monkeypatch
+):
+    fake.issues = _orphans()
+    bodies: dict[str, str] = {}
+
+    def spy(argv, **kw):
+        if list(argv[1:3]) == ["issue", "edit"]:
+            path = argv[argv.index("--body-file") + 1]
+            bodies[argv[3]] = pathlib.Path(path).read_text(encoding="utf-8")
+        return fake(argv, **kw)
+
+    monkeypatch.setattr(s.subprocess, "run", spy)
+    s.sync_one("demo", "o/demo", True, False, project, retire=True)
+    mine = _retire_writes(fake)
+    assert [w[:3] for w in mine] == [
+        ["issue", "close", "9"],
+        ["issue", "edit", "9"],
+        ["issue", "edit", "10"],
+    ], "an open orphan is closed first; an already closed one is only un-marked"
+    assert "--comment" in mine[0]
+    assert "<!-- roadmap-retired:a.gone -->" in bodies["9"]
+    assert "<!-- roadmap:a.gone -->" not in bodies["9"]
+    assert s.MARKER_RE.search(bodies["10"]) is None
+
+
+def test_retire_refuses_while_a_row_fails_to_parse(project, fake, capsys):
+    broken = ROADMAP.replace(
+        "| `a.two()` | RFC 5280 | `[ ]` |", "| `a.two()` | RFC 5280 | `[?]` |"
+    )
+    (project / "demo" / "ROADMAP.md").write_text(broken, encoding="utf-8")
+    fake.issues = [*_orphans(), issue("a.two", 2, "OPEN", "M1 - first slice")]
+    code = s.sync_one("demo", "o/demo", True, False, project, retire=True)
+    assert _retire_writes(fake) == []
+    assert code == 1
+    assert "no issue is retired" in capsys.readouterr().err
+
+
+def test_retire_is_exclusive_with_check(monkeypatch):
+    monkeypatch.setattr(s, "PACER", s.Pacer())
+    with pytest.raises(SystemExit):
+        s.main(["--check", "--retire"])
+
+
+def test_a_retired_issue_is_not_matched_again(fake):
+    fake.issues = [{**issue("a.gone", 9, "CLOSED"), "body": s.RETIRED.format("a.gone")}]
+    assert s.existing("o/r", True) == {}

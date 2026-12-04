@@ -34,6 +34,7 @@ Usage:
     projecthub sync                              # every synced project, plan only
     projecthub sync --project pkix --apply
     projecthub sync --check
+    projecthub sync --project pkix --apply --retire   # also retire issues whose row is gone
 """
 
 from __future__ import annotations
@@ -61,6 +62,9 @@ from projecthub.data import PROJECTS
 
 MARKER = "<!-- roadmap:{} -->"
 MARKER_RE = re.compile(r"<!-- roadmap:(\S+) -->")
+# What `--retire` rewrites a marker to. MARKER_RE does not match it, so a retired issue is no longer read as
+# belonging to any row.
+RETIRED = "<!-- roadmap-retired:{} -->"
 STATUSES = {
     "[ok]": ("status:done", "close"),
     "[x]": ("status:done", "close"),
@@ -225,17 +229,21 @@ def _json_list(text: str, what: str) -> list[dict[str, object]]:
     return items
 
 
-def existing(
-    repo: str, network: bool = True, limit: int = ISSUE_LIMIT, project: str = ""
-) -> dict[str, dict[str, object]]:
-    """Issues keyed by their marker, read from the API rather than remembered locally.
+# Issue lists already read in this run, keyed by (repo, limit). `main` switches it on and clears it; outside
+# a run it is None and every call reads afresh. It lives in this process only and is never written to disk.
+_READS: dict[tuple[str, int], list[dict[str, object]]] | None = None
+
+
+def read_issues(repo: str, limit: int = ISSUE_LIMIT) -> list[dict[str, object]]:
+    """Every issue of `repo`, once per run when caching is on.
 
     Raises ReadError when the read fails or returns `limit` issues, since a list cut off at the limit is
-    indistinguishable from a complete one and would file a duplicate of every issue past the cut. When two
-    issues carry one marker the open one wins, so a stray duplicate cannot hide a live issue.
+    indistinguishable from a complete one. Only a complete read is remembered, so a failed or possibly
+    truncated one is raised again for the next project instead of being served from the cache.
     """
-    if not network:
-        return {}
+    key = (repo, limit)
+    if _READS is not None and key in _READS:
+        return _READS[key]
     out = read(
         [
             "issue",
@@ -256,6 +264,22 @@ def existing(
         raise ReadError(
             f"{repo} returned {len(items)} issues, the read limit, so the list may be truncated"
         )
+    if _READS is not None:
+        _READS[key] = items
+    return items
+
+
+def existing(
+    repo: str, network: bool = True, limit: int = ISSUE_LIMIT, project: str = ""
+) -> dict[str, dict[str, object]]:
+    """Issues keyed by their marker, read from the API rather than remembered locally.
+
+    Raises ReadError as `read_issues` does. When two issues carry one marker the open one wins, so a stray
+    duplicate cannot hide a live issue.
+    """
+    if not network:
+        return {}
+    items = read_issues(repo, limit)
     by_key: dict[str, dict[str, object]] = {}
     for item in items:
         if project and not owned_by(str(item.get("title", "")), project):
@@ -704,6 +728,7 @@ def sync_one(
     root: pathlib.Path,
     matrix: pathlib.Path | None = None,
     files: tuple[pathlib.Path, ...] | None = None,
+    retire: bool = False,
 ) -> int:
     """One project: file what is missing, bring open issues up to date, close what is done, report drift.
 
@@ -753,7 +778,7 @@ def sync_one(
     except ReadError as error:
         if check:
             print(f"{name}: 1 drift", file=sys.stdout)
-            print(f"    DRIFT: {error}", file=sys.stderr)
+            print(f"    {name}: DRIFT: {error}", file=sys.stderr)
             return 1 + len(broken)
         print(f"{name}: {error}; nothing written for this project", file=sys.stderr)
         return 1
@@ -761,7 +786,7 @@ def sync_one(
     print(f"{name}: {len(rows)} rows, {len(have)} marked issues, {len(drift)} drift")
     if check:
         for line in drift + broken:
-            print(f"    DRIFT: {line}", file=sys.stderr)
+            print(f"    {name}: DRIFT: {line}", file=sys.stderr)
         return len(drift) + len(broken)
 
     creating = [row for row in open_rows if row["name"] not in have]
@@ -821,7 +846,77 @@ def sync_one(
             )
         finally:
             file.unlink(missing_ok=True)
+    if retire:
+        if broken:
+            # A row that failed to parse would read as "no longer a row" and lose its live issue.
+            print(
+                f"{name}: {len(broken)} line(s) look like rows but do not parse, so no issue is retired "
+                "for this project; fix them, then re-run",
+                file=sys.stderr,
+            )
+            return 1
+        retire_orphans(name, home, {row["name"] for row in rows}, have, apply)
     return 0
+
+
+def retire_orphans(
+    name: str,
+    home: str,
+    names: set[str],
+    have: dict[str, dict[str, object]],
+    apply: bool,
+) -> None:
+    """Close, with a comment, and un-mark every issue whose row no longer exists.
+
+    Closing comes first and the marker is rewritten second, so a run that dies between the two leaves an
+    issue that is still found as an orphan and is finished by the next run. Rewriting first would leave an
+    open issue nothing can find again.
+    """
+    for key, item in sorted(have.items()):
+        if key in names:
+            continue
+        number = str(item["number"])
+        PACER.where = f"{name} retire {key}"
+        print(f"    {key:<34} retire issue #{number} (no row carries this id)")
+        if state_of(item) == "OPEN":
+            run(
+                [
+                    "gh",
+                    "issue",
+                    "close",
+                    number,
+                    "--repo",
+                    home,
+                    "--comment",
+                    f"Retired by projecthub sync --retire: no row `{key}` remains in the {name} matrix "
+                    "(removed or renamed). The marker was renamed so this issue is no longer matched.",
+                ],
+                apply,
+            )
+        file = pathlib.Path(tempfile.gettempdir()) / f"{name}-roadmap-{key}.retire.md"
+        file.write_text(
+            str(item.get("body", "")).replace(
+                MARKER.format(key), RETIRED.format(key), 1
+            ),
+            encoding="utf-8",
+            newline="\n",
+        )
+        try:
+            run(
+                [
+                    "gh",
+                    "issue",
+                    "edit",
+                    number,
+                    "--repo",
+                    home,
+                    "--body-file",
+                    str(file),
+                ],
+                apply,
+            )
+        finally:
+            file.unlink(missing_ok=True)
 
 
 def update_issue(
@@ -869,6 +964,16 @@ def update_issue(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the sync with the issue lists read once per run, whatever the number of projects."""
+    global _READS
+    _READS = {}
+    try:
+        return _main(argv)
+    finally:
+        _READS = None
+
+
+def _main(argv: list[str] | None = None) -> int:
     global PACER
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -888,6 +993,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--check", action="store_true", help="CI mode: report drift, write nothing"
+    )
+    parser.add_argument(
+        "--retire",
+        action="store_true",
+        help="with --apply: close, with a comment, and un-mark issues whose row no longer exists "
+        "(default: plan only)",
     )
     parser.add_argument(
         "--root",
@@ -921,6 +1032,8 @@ def main(argv: list[str] | None = None) -> int:
         )
     if args.apply and args.check:
         parser.error("--apply and --check are exclusive: --check writes nothing")
+    if args.retire and args.check:
+        parser.error("--retire and --check are exclusive: --check writes nothing")
     if not 0 < args.per_minute <= GITHUB_PER_MINUTE:
         parser.error(f"--per-minute must be between 1 and {GITHUB_PER_MINUTE}")
     if not 0 < args.per_hour <= GITHUB_PER_HOUR:
@@ -942,6 +1055,7 @@ def main(argv: list[str] | None = None) -> int:
                 root,
                 target.matrix,
                 target.files or None,
+                args.retire,
             )
         except BudgetExhausted as error:
             print(
