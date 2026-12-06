@@ -38,7 +38,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
         "declared sibling dependencies: --check, --bootstrap PROJECT",
     ),
 }
-HOOKS = ("pre-commit",)
+HOOKS = ("pre-commit", "commit-msg")
 
 
 def usage() -> str:
@@ -49,12 +49,17 @@ def usage() -> str:
 
 def hook(argv: list[str]) -> int:
     """Run the named git hook against the repository git invoked it in (the current directory)."""
-    if argv[:1] != ["pre-commit"] or len(argv) > 1:
-        print("usage: projecthub shells hook pre-commit", file=sys.stderr)
-        return 2
     from projecthub.shells import hygiene
 
-    return hygiene.report(pathlib.Path.cwd())
+    if argv == ["pre-commit"]:
+        return hygiene.report(pathlib.Path.cwd())
+    if len(argv) == 2 and argv[0] == "commit-msg":
+        return hygiene.report_message(pathlib.Path(argv[1]))
+    print(
+        "usage: projecthub shells hook pre-commit | hook commit-msg MESSAGE_FILE",
+        file=sys.stderr,
+    )
+    return 2
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -50,6 +50,7 @@ before the rename, which are still read as fallbacks.
 | `PROJECTHUB_MANIFEST` | `data/generated.json` | where the generator records what it last wrote |
 | `PROJECTHUB_ALLOW_HEADING_LOSS` | unset | let a commit delete a markdown heading on purpose |
 | `PROJECTHUB_ALLOW_COMMIT_EMAIL` | unset | one address the commit-identity check should accept for this commit |
+| `PROJECTHUB_NO_COAUTHOR` | unset | `1` makes the commit-msg hook refuse any `Co-authored-by:` trailer, whatever its address |
 | `PROJECTHUB_SRC` | the checkout the hook sits in | the `src` directory the hook imports projecthub from |
 
 `VERIFY_TIMEOUT` (seconds per gate, default 900) and `PYTHON` (the interpreter the hook uses) keep their names.
@@ -87,6 +88,25 @@ account email its environment supplies instead of the identity in git config; fi
 
 The check lives in the hook, so it covers only repositories whose `core.hooksPath` is projecthub's hooks
 directory (or that ran `projecthub shells hygiene --install --repo DIR`). `--no-verify` skips it.
+
+## The commit message
+
+A second hook, `commit-msg`, reads the message file git hands it (`python -m projecthub shells hook commit-msg
+FILE`) and applies the same allow-list to attribution trailers: a `Co-authored-by:`, `Signed-off-by:`,
+`Reviewed-by:` or `Acked-by:` line (any case) whose `<address>` is not a GitHub noreply one is refused, and
+the message names the address. A trailer with a bare address and no angle brackets is checked the same way.
+Lines starting with `#` are git's comments and are ignored. This closes the path the author check cannot
+see: an editor or agent hook that appends a co-author trailer carrying an account email while the commit's
+own identity is clean. `PROJECTHUB_ALLOW_COMMIT_EMAIL=<address>` allows one address here too.
+
+`PROJECTHUB_NO_COAUTHOR=1` is an opt-in strictness: the hook then refuses any `Co-authored-by:` trailer,
+noreply or not, which is what the workspace rule against `Co-Authored-By` trailers asks for. It is off by
+default because a genuine human co-author with a noreply address is legitimate elsewhere. The
+`Signed-off-by:`, `Reviewed-by:` and `Acked-by:` trailers are unaffected by it.
+
+Like `pre-commit`, `commit-msg` exits 1 when projecthub or an interpreter cannot be found, and
+`--no-verify` skips it. `projecthub shells hygiene --install` writes and wires both hooks; the shipped files
+under `githooks/` are what it writes, and a test keeps them identical.
 
 ## What generated files say
 

@@ -24,6 +24,7 @@ from projecthub.shells import generate, hygiene
 PKG = pathlib.Path(generate.__file__).resolve().parent
 REPO = PKG.parents[2]
 HOOK = PKG / "githooks" / "pre-commit"
+COMMIT_MSG_HOOK = PKG / "githooks" / "commit-msg"
 SH = shutil.which("sh")
 
 
@@ -125,6 +126,26 @@ def test_the_shipped_hook_is_the_one_install_writes():
     assert "exit 1" in text
     assert not re.search(r"\bexit 0\b", text), "a hook that can exit 0 unchecked"
     assert "\r" not in text
+
+
+def test_the_shipped_commit_msg_hook_is_the_one_install_writes():
+    assert COMMIT_MSG_HOOK.read_bytes() == hygiene.COMMIT_MSG_HOOK.encode("utf-8")
+    text = hygiene.COMMIT_MSG_HOOK
+    assert text.startswith("#!/bin/sh\n")
+    assert 'shells hook commit-msg "$1"' in text
+    assert "exit 1" in text
+    assert not re.search(r"\bexit 0\b", text), "a hook that can exit 0 unchecked"
+    assert "\r" not in text
+
+
+def test_install_writes_both_hooks(tmp_path, monkeypatch):
+    monkeypatch.setattr(hygiene, "HOOKS", tmp_path / "hooks")
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git(repo, "init", "-q")
+    assert hygiene.install(repo) == 0
+    for name, text in hygiene.HOOK_FILES.items():
+        assert (tmp_path / "hooks" / name).read_text(encoding="utf-8") == text
 
 
 def _run_hook(hook: pathlib.Path, cwd: pathlib.Path, **env: str):
