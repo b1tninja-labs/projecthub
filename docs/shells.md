@@ -14,6 +14,11 @@ retired: the planning modules had already moved here, and this is the rest.
     projecthub shells hook pre-commit
     projecthub shells rust new NAME --dest DIR [--bin | --workspace]
     projecthub shells workspace --check | --bootstrap PROJECT [--dry-run]
+    projecthub shells repo OWNER/NAME [--dir PATH] [--create [--private]] [--reviewer-id N] [--topic T] [--apply]
+
+`shells repo` is the step that sets a project's GitHub repository up once and the same way every time: wiki off, description and homepage and topics from the crate's `Cargo.toml`, the `release` environment with its `v*` tag rule, and, for a **private or internal** repository, the workflow access level `organization` (`actions/permissions/access`), which is what lets another repository of the organisation use it from CI; without it the second repository gets a 404 that looks like a missing file. A public repository has no such setting (GitHub answers 422), so the step is reported as skipped. It prints the plan and changes nothing without `--apply`, and every step is idempotent. Run it right after the repository is created (`--create` does that too, public unless `--private`).
+
+
 
 `--dry-run` and `--check` are the same flag: nothing is written, every change is listed, and the exit status
 is 1 if anything would change. `--diff` adds a unified diff to a dry run. A run without `--dry-run` or
