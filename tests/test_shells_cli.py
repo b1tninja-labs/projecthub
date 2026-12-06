@@ -36,6 +36,14 @@ def git(repo: pathlib.Path, *args: str) -> None:
     )
 
 
+@pytest.fixture(autouse=True)
+def noreply_identity(monkeypatch):
+    """The hook also checks the commit identity; these tests are about the other checks, so pin a good one."""
+    for key in ("GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"):
+        monkeypatch.setenv(key, "t@users.noreply.github.com")
+    monkeypatch.delenv("PROJECTHUB_ALLOW_COMMIT_EMAIL", raising=False)
+
+
 @pytest.fixture
 def repo(tmp_path: pathlib.Path) -> pathlib.Path:
     """A repository with one committed markdown file, and its second heading deleted in the index."""

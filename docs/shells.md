@@ -49,6 +49,7 @@ before the rename, which are still read as fallbacks.
 | `PROJECTHUB_ROOT` | `D:/code` | the workspace the shells live in |
 | `PROJECTHUB_MANIFEST` | `data/generated.json` | where the generator records what it last wrote |
 | `PROJECTHUB_ALLOW_HEADING_LOSS` | unset | let a commit delete a markdown heading on purpose |
+| `PROJECTHUB_ALLOW_COMMIT_EMAIL` | unset | one address the commit-identity check should accept for this commit |
 | `PROJECTHUB_SRC` | the checkout the hook sits in | the `src` directory the hook imports projecthub from |
 
 `VERIFY_TIMEOUT` (seconds per gate, default 900) and `PYTHON` (the interpreter the hook uses) keep their names.
@@ -69,6 +70,23 @@ on purpose, not a habit.
 
 The hook is a POSIX shell script with LF line endings, and `.gitattributes` keeps it that way on Windows
 checkouts.
+
+## The commit identity
+
+The hook also refuses a commit made under an address that is not a GitHub noreply one. It asks git what it
+will stamp on the commit (`git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT`), so environment
+overrides, `--author` and `git -c user.email=...` are all seen, and refuses when either email is empty, is
+git's guessed `user@hostname`, cannot be resolved, or does not end in `@users.noreply.github.com`. The
+message names the offending address.
+
+The policy is an allow-list on purpose: a deny-list would have to contain the personal addresses it
+forbids, and those do not belong in a public repository. To allow one specific address for one commit, run
+`PROJECTHUB_ALLOW_COMMIT_EMAIL=<address> git commit ...`. The usual cause of a refusal is an agent using the
+account email its environment supplies instead of the identity in git config; fix the cause with `git config
+--global user.email <id>+<login>@users.noreply.github.com`.
+
+The check lives in the hook, so it covers only repositories whose `core.hooksPath` is projecthub's hooks
+directory (or that ran `projecthub shells hygiene --install --repo DIR`). `--no-verify` skips it.
 
 ## What generated files say
 

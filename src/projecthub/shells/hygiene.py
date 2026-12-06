@@ -9,6 +9,13 @@ documentation edit, so they survive review until someone counts headings, which 
 The rule is deliberately narrow and it never rewrites anything: if headings vanished, the commit stops
 and says which ones. Decide on purpose, then commit again with PROJECTHUB_ALLOW_HEADING_LOSS=1.
 
+A third check guards who a commit is attributed to. It resolves the identity git will actually use
+(`git var GIT_AUTHOR_IDENT` and `GIT_COMMITTER_IDENT`, which already fold in GIT_AUTHOR_EMAIL-style
+environment variables and `git -c user.email=...`) and refuses any address that is not a GitHub noreply
+address, plus empty and auto-detected `user@hostname` identities. The policy is an allow-list, so no
+personal address is ever written into this repository; PROJECTHUB_ALLOW_COMMIT_EMAIL=<address> allows one
+specific address for one commit.
+
     projecthub shells hygiene              # inspect the staged index
     projecthub shells hygiene --install    # wire it up as this repository's pre-commit hook
     projecthub shells hook pre-commit      # what the installed hook runs
@@ -32,6 +39,10 @@ SCRATCH_RE = re.compile(r"(?:^|/)(?:probe_[^/]+\.py|[^/]+\.(?:log|out|err|diff))
 HEADING_RE = re.compile(r"^#{1,6} \S.*$", re.MULTILINE)
 # Read through projecthub.paths.env, so the spelling commands and notes used before the rename still works.
 ALLOW = "PROJECTHUB_ALLOW_HEADING_LOSS"
+ALLOW_EMAIL = "PROJECTHUB_ALLOW_COMMIT_EMAIL"
+# The allow-list. Anything else is refused, which is why no personal address needs to be named anywhere.
+ALLOWED_EMAIL_SUFFIXES = ("@users.noreply.github.com",)
+IDENT_RE = re.compile(r"^(?P<name>.*?)\s*<(?P<email>[^<>]*)>")
 
 
 def git(args: list[str], cwd: pathlib.Path) -> str:
@@ -77,6 +88,54 @@ def heading_regression(before: str, after: str) -> list[str]:
     return lost
 
 
+def identity(kind: str, cwd: pathlib.Path) -> tuple[str, str]:
+    """(email, error) git will use for `kind` (AUTHOR or COMMITTER); error is set when git cannot say."""
+    done = subprocess.run(  # noqa: S603
+        ["git", "var", f"GIT_{kind}_IDENT"],
+        cwd=str(cwd),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    match = IDENT_RE.match(done.stdout.strip()) if done.returncode == 0 else None
+    if match is None:
+        return "", done.stderr.strip() or "git var gave no identity"
+    return match["email"].strip(), ""
+
+
+def email_problem(email: str, allowed: str = "") -> str:
+    """Why `email` may not author a commit, or "" if it may."""
+    if not email:
+        return "is empty"
+    if allowed and email.lower() == allowed.strip().lower():
+        return ""
+    if email.lower().endswith(ALLOWED_EMAIL_SUFFIXES) and not email.startswith("@"):
+        return ""
+    if "@" not in email or email.rsplit("@", 1)[1].lower().endswith(
+        (".(none)", ".local", ".localdomain", ".lan")
+    ):
+        return "looks like git's auto-detected user@hostname fallback"
+    return "is not a GitHub noreply address"
+
+
+def identity_problems(cwd: pathlib.Path) -> list[str]:
+    """Reasons the identity git would stamp on this commit is not acceptable."""
+    allowed = paths.env("ALLOW_COMMIT_EMAIL")
+    problems: list[str] = []
+    for kind in ("AUTHOR", "COMMITTER"):
+        email, error = identity(kind, cwd)
+        if error:
+            problems.append(f"{kind.lower()} identity cannot be resolved: {error}")
+            continue
+        why = email_problem(email, allowed)
+        if why:
+            shown = email or "(empty)"
+            problems.append(f"{kind.lower()} email {shown} {why}")
+    return problems
+
+
 def check(cwd: pathlib.Path) -> list[str]:
     """Every reason this staged state should not become a commit."""
     problems: list[str] = []
@@ -92,6 +151,7 @@ def check(cwd: pathlib.Path) -> list[str]:
         problems.append(
             f"{path}: looks like scratch; commit it outside the tree or rename it"
         )
+    problems.extend(f"identity: {problem}" for problem in identity_problems(cwd))
     return problems
 
 
@@ -99,7 +159,9 @@ HOOK = """#!/bin/sh
 # Installed by `projecthub shells hygiene --install`; it lives in src/projecthub/shells/githooks of a
 # projecthub checkout, and the workspace points core.hooksPath at that directory.
 # Stops a commit that deletes a markdown heading by accident or adds scratch to the tree.
-# Escape hatch: git commit --no-verify, or PROJECTHUB_ALLOW_HEADING_LOSS=1 for the heading check only.
+# Also refuses a commit whose author or committer email is not a GitHub noreply address.
+# Escape hatch: git commit --no-verify, PROJECTHUB_ALLOW_HEADING_LOSS=1 for the heading check only, or
+# PROJECTHUB_ALLOW_COMMIT_EMAIL=<address> to allow one specific address.
 
 # A path the interpreter can read: MSYS sh on Windows prints /d/code, which python does not understand,
 # and `pwd -W` gives D:/code there. Elsewhere `pwd -W` fails and plain `pwd` is the answer.
@@ -176,7 +238,9 @@ def report(cwd: pathlib.Path) -> int:
         print(f"hygiene: {problem}", file=sys.stderr)
     if problems:
         print(
-            f"{len(problems)} problem(s); {ALLOW}=1 to override the heading check",
+            f"{len(problems)} problem(s); {ALLOW}=1 to override the heading check, "
+            f"{ALLOW_EMAIL}=<address> to allow one commit email. "
+            "Fix an identity with: git config --global user.email <id>+<login>@users.noreply.github.com",
             file=sys.stderr,
         )
         return 1
