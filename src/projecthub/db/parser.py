@@ -540,6 +540,7 @@ HAND_OWNED = (
     "spswire",
     "ctapkit",
     "webauthnkit",
+    "registries",
     "projecthub",
 )
 
