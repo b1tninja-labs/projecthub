@@ -145,6 +145,17 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered as a plan directory 2026-12-02, a Rust crate the same day; https://github.com/b1tninja-labs/rdpkit); requested name, one keystroke from live cdpkit, dpkit, rdkit, repkit and rtpkit",
         (),
     ),
+    # Scaffold only (2026-12-06): no behaviour yet. rdpkit consumes it and does not need it to deliver, so no
+    # arrow in either direction.
+    "wasmbridge": (
+        "Library",
+        0,
+        0,
+        "wasmbridge",
+        "a loopback host that grants named, versioned capabilities to a WebAssembly app in the browser over one WebSocket, with the client the app links in; skeleton crates only, publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-06; no remote); working name, one hyphen from the taken crate wasm-bridge",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,
