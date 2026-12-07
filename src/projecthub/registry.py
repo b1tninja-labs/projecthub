@@ -147,13 +147,13 @@ EXTRA: dict[
     ),
     # Scaffold only (2026-12-06): no behaviour yet. rdpkit consumes it and does not need it to deliver, so no
     # arrow in either direction.
-    "wasmbridge": (
+    "wasihost": (
         "Library",
         0,
         0,
-        "wasmbridge",
+        "wasihost",
         "a loopback host that grants named, versioned capabilities to a WebAssembly app in the browser over one WebSocket, with the client the app links in; skeleton crates only, publish = false",
-        "PORTFOLIO.md s3 and s10 (registered 2026-12-06; no remote); working name, one hyphen from the taken crate wasm-bridge",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-06; no remote); name chosen by the owner, free on crates.io, npm and PyPI that day, trademarks unchecked",
         (),
     ),
     "ctapkit": (
