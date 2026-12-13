@@ -33,6 +33,10 @@ COMMANDS: dict[str, tuple[str, str]] = {
         "projecthub.shells.rust",
         "create a Cargo crate or workspace: rust new NAME --dest DIR",
     ),
+    "repo": (
+        "projecthub.shells.repo",
+        "GitHub settings for a project: topics, org workflow access, release environment: repo OWNER/NAME [--apply]",
+    ),
     "workspace": (
         "projecthub.shells.workspace",
         "declared sibling dependencies: --check, --bootstrap PROJECT",
