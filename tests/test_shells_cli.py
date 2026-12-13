@@ -42,6 +42,8 @@ def noreply_identity(monkeypatch):
     """The hook also checks the commit identity; these tests are about the other checks, so pin a good one."""
     for key in ("GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"):
         monkeypatch.setenv(key, "t@users.noreply.github.com")
+    for key in ("GIT_AUTHOR_NAME", "GIT_COMMITTER_NAME"):
+        monkeypatch.setenv(key, "t")
     monkeypatch.delenv("PROJECTHUB_ALLOW_COMMIT_EMAIL", raising=False)
 
 
