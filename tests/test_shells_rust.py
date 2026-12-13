@@ -183,6 +183,22 @@ def test_agents_file_lists_the_four_commands_and_ci_runs_them():
     assert "rust-toolchain@1.85" in text(files, ".github/workflows/ci.yml")
 
 
+@pytest.mark.parametrize("workspace", [False, True])
+def test_the_msrv_job_names_its_toolchain(monkeypatch, workspace):
+    # The generated rust-toolchain.toml says stable, which rustup ranks above the default toolchain
+    # that dtolnay/rust-toolchain sets, so a bare cargo in the msrv job would build on stable.
+    monkeypatch.setattr(rust, "MSRV", "1.90")
+    files = rust.render("my-crate", workspace=workspace)
+    job = text(files, ".github/workflows/ci.yml").split("\n  msrv:\n")[1]
+    runs = [
+        line.split("run:", 1)[1].strip() for line in job.splitlines() if "run:" in line
+    ]
+    assert "rust-toolchain@1.90" in job
+    assert runs
+    for run in runs:
+        assert run.startswith("cargo +1.90 "), run
+
+
 def test_workspace_layout_inherits_from_the_root():
     files = rust.render("my-crate", workspace=True)
     root = tomllib.loads(text(files, "Cargo.toml"))

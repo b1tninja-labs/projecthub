@@ -24,4 +24,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@@MSRV@
-      - run: cargo test
+      # rust-toolchain.toml says stable and outranks the default the action sets; +toolchain outranks the file.
+      - run: cargo +@MSRV@ test
