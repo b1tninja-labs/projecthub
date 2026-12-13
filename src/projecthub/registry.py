@@ -131,6 +131,17 @@ EXTRA: dict[
         "PORTFOLIO.md s5, 2026-11-16; requested name, one keystroke from live trust and vtrust",
         ("archivekit", "plistwire", "aeawire", "udifwire", "apfswire", "img4wire"),
     ),
+    # Scaffolded 2026-12-12 to hold the primitives tlskit, sshkit and rdpkit need. No arrow until the owner decides
+    # that tlskit depends on it (cryptokit/ROADMAP.md, D1 and D2).
+    "cryptokit": (
+        "Library",
+        0,
+        0,
+        "cryptokit",
+        "cryptographic primitives in Rust, to be moved out of tlskit so that each consumer takes only its pieces: hashes, ciphers, public key and post-quantum; no third-party dependency; nothing implemented; publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-12; https://github.com/b1tninja-labs/cryptokit, public); name picked by the owner, free on crates.io that day, taken on PyPI and npm, shared with Apple CryptoKit, trademarks unchecked",
+        (),
+    ),
     # The RDP, CTAP and WebAuthn kits were registered as plan directories (2026-12-02); rdpkit became a Rust
     # crate the same day (RUST_OWNED), ctapkit and webauthnkit stay plans: each is built from the published
     # specifications, read through primarysource, and none is sequenced, so all three are untiered (0, 0) and

@@ -576,6 +576,7 @@ RUST_OWNED = (
     "mode06kit",
     "gmdtcdb",
     "gmdiag",
+    "cryptokit",
     "spskit",
     "vcikit",
     "rdpkit",
