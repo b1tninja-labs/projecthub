@@ -145,6 +145,17 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered as a plan directory 2026-12-02, a Rust crate the same day; https://github.com/b1tninja-labs/rdpkit); requested name, one keystroke from live cdpkit, dpkit, rdkit, repkit and rtpkit",
         (),
     ),
+    # Host, protocol, client and a preview1 proof (2026-12-06), public since 2026-12-12. rdpkit consumes it and does not need it to deliver, so no
+    # arrow in either direction.
+    "wasihost": (
+        "Library",
+        0,
+        0,
+        "wasihost",
+        "a loopback host that grants named, versioned capabilities to a WebAssembly app in the browser over one WebSocket, with the client the app links in; publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-06; b1tninja-labs/wasihost public since 2026-12-12); name chosen by the owner, free on crates.io, npm and PyPI that day, trademarks unchecked",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,
