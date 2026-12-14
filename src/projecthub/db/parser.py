@@ -538,6 +538,7 @@ HAND_OWNED = (
     "spswire",
     "ctapkit",
     "webauthnkit",
+    "pkikit",
     "projecthub",
 )
 

@@ -161,6 +161,15 @@ EXTRA: dict[
         "relying-party verification of Web Authentication ceremonies, built from the W3C specification",
         "PORTFOLIO.md s5, 2026-12-02; name free, no live one-keystroke neighbour",
     ),
+    "pkikit": (
+        "Plan",
+        0,
+        0,
+        "pkikit",
+        "a private PKI: a certificate authority core, a registration authority and enrollment server (EST, then ACME, then CMP) and an optional web interface; the enrollment client stays enrollkit",
+        "PORTFOLIO.md s5, 2026-12-14; requested working name, one keystroke from live kikit, pikit, pkgkit, pki-kit, psikit and puikit",
+        ("asn1core", "pkix", "sigwire", "signeddata", "enrollkit"),
+    ),
     "iso9660": (
         "Library",
         0,
