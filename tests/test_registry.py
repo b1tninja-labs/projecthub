@@ -129,8 +129,7 @@ def test_the_generated_shells_are_all_registered():
 def test_portfolio_item_15_edges_are_in_the_registry():
     """PORTFOLIO.md section 9 item 15: the edges the generated plans and `graph` must show."""
     deps = {e.name: set(e.depends) for e in p.entries()}
-    for consumer in ("lgc", "rpslkit"):
-        assert "bgpspy" in deps[consumer], consumer
+    assert "bgpspy" in deps["lgc"]
     assert {"pkix", "signeddata", "sigwire"} <= deps["rpkit"]
     assert "devicespy" in deps["cwmp"]
     assert "signeddata" in deps["enrollkit"]
@@ -139,12 +138,12 @@ def test_portfolio_item_15_edges_are_in_the_registry():
 
 
 def test_the_merged_bgp_projects_are_one_project():
-    """2026-12-14: pathattr, asnkit, bgpfeed, bmpkit and routevalid became modules of bgpspy. Their old
+    """2026-12-14: pathattr, asnkit, bgpfeed, bmpkit and routevalid, then rpslkit, became modules of bgpspy. Their old
     directories stay on disk, so nothing here may name them: a registered name is gated and synced."""
     from projecthub.db import parser
     from projecthub.shells.data import position
 
-    old = {"pathattr", "asnkit", "bgpfeed", "bmpkit", "routevalid"}
+    old = {"pathattr", "asnkit", "bgpfeed", "bmpkit", "routevalid", "rpslkit"}
     entries = {e.name: e for e in p.entries()}
     named = set(entries) | {d for e in entries.values() for d in e.depends}
     named |= set(PROJECTS) | set(generate.PROJECT_ORDER) | set(parser.HAND_OWNED)

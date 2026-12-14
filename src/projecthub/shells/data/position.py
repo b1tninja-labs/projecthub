@@ -20,9 +20,8 @@ POSITION = {
     # Tier 2, wave 4: naming and address allocation.
     "dnssd-srp": (2, 4, ("namespy",)),
     "leasespy": (2, 4, ()),
-    # Tier 3: solid gaps. rpslkit sits in wave 3 with the routing story; lgc, turnkit, ohttp,
+    # Tier 3: solid gaps. lgc, turnkit, ohttp,
     # h3tunnel, sfields and syslogkit are in no wave of PORTFOLIO.md section 7 but "the rest", which is wave 5.
-    "rpslkit": (3, 3, ("bgpspy",)),
     "lgc": (3, 5, ("bgpspy",)),
     "turnkit": (3, 5, ()),
     "ohttp": (3, 5, ("namespy",)),
@@ -227,9 +226,6 @@ DEPENDS_WHY = {
     "joined at query time against a RIB dump or an observed AS path; the rpki extra declares it",
     ("lgc", "bgpspy"): "the codec extra is where looking glass output becomes BGP "
     "objects, which bgpspy.codec decodes; the extra is declared and no module imports it yet",
-    ("rpslkit", "bgpspy"): "client.query takes a bgpspy.feeds.budget.Gate, the one "
-    "implementation of the politeness budget; the import is for typing only, so the pyproject "
-    "declares no dependency and reaches it by sibling path",
 }
 
 

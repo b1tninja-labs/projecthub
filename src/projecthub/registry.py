@@ -284,16 +284,17 @@ EXTRA: dict[
         "ECMA-167 3rd edition volumes; the UDF revisions in ECMA TR/112 are not read yet",
         "reader landed 2026-11-17 against the imported ECMA-167 3rd edition; name free (snapshot 936266)",
     ),
-    # Hand-written like namespy. Scaffolded 2026-12-13; on 2026-12-14 pathattr, asnkit, bgpfeed, bmpkit and
-    # routevalid became its modules (bgpspy/docs/merge-plan.md) and left the registry, so their old directories,
-    # still on disk, are not projects. Tier and wave are routevalid's, the earliest of the six, pending the owner.
+    # Hand-written like namespy. Scaffolded 2026-12-13; on 2026-12-14 pathattr, asnkit, bgpfeed, bmpkit, routevalid
+    # and then rpslkit became its modules (bgpspy/docs/merge-plan.md) and left the registry, so their old
+    # directories, still on disk, are not projects. Tier and wave are routevalid's, the earliest of those merged,
+    # pending the owner.
     "bgpspy": (
         "Library",
         2,
         2,
         "bgpspy",
-        "BGP in pure Python: the message codec, a receive-only speaker, MRT archives, public route feeds, BMP and route validation",
-        "PORTFOLIO.md s3 and s4; merged 2026-12-14 (bgpspy/docs/merge-plan.md); local only, no remote",
+        "BGP in pure Python: the message codec, a receive-only speaker, MRT archives, public route feeds, BMP, route validation and IRR data (RPSL)",
+        "PORTFOLIO.md s3 and s4; merged 2026-12-14 (bgpspy/docs/merge-plan.md); https://github.com/b1tninja/bgpspy (private)",
         ("rpkit", "rtrkit"),
     ),
     "registrata": (

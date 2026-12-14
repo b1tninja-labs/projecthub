@@ -24,7 +24,6 @@
     "revokekit",
     "enrollkit",
     "ctspy",
-    "rpslkit",
     "lgc",
     "miblang"
   ],
@@ -83,13 +82,6 @@
       2,
       4,
       []
-    ],
-    "rpslkit": [
-      3,
-      3,
-      [
-        "bgpspy"
-      ]
     ],
     "lgc": [
       3,

@@ -202,7 +202,6 @@ PROJECT_ORDER = (
     "revokekit",
     "enrollkit",
     "ctspy",
-    "rpslkit",
     "lgc",
     "miblang",
 )
