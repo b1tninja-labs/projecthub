@@ -274,6 +274,16 @@ EXTRA: dict[
         "ECMA-167 3rd edition volumes; the UDF revisions in ECMA TR/112 are not read yet",
         "reader landed 2026-11-17 against the imported ECMA-167 3rd edition; name free (snapshot 936266)",
     ),
+    # Scaffolded 2026-12-13, hand-written like namespy. Its one dependency is pathattr by sibling path.
+    "bgpspy": (
+        "Library",
+        0,
+        0,
+        "bgpspy",
+        "a passive, receive-only BGP-4 speaker: the RFC 4271 session state machine and an asyncio listener on pathattr",
+        "PORTFOLIO.md s3 (registered 2026-12-13; local only, no remote); scope approved and name chosen by the owner, free on PyPI, crates.io and npm that day",
+        ("pathattr",),
+    ),
     "registrata": (
         "Library",
         0,
