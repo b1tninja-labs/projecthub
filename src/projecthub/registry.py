@@ -142,6 +142,16 @@ EXTRA: dict[
         "PORTFOLIO.md s3 and s10 (registered 2026-12-12; https://github.com/b1tninja-labs/cryptokit, public); name picked by the owner, free on crates.io that day, taken on PyPI and npm, shared with Apple CryptoKit, trademarks unchecked",
         (),
     ),
+    # Scaffolded 2026-12-13. rdpkit's Windows host tool is the intended consumer; no arrow until it depends on it.
+    "sspikit": (
+        "Library",
+        0,
+        0,
+        "sspikit",
+        "a safe Rust API over Windows SSPI, client and server, for Negotiate, Kerberos and NTLM with the current user's credentials; no third-party dependency; Kerberos not yet run; publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-13; local only, no remote); free on crates.io, PyPI and npm that day, NuGet and trademarks unchecked",
+        (),
+    ),
     # The RDP, CTAP and WebAuthn kits were registered as plan directories (2026-12-02); rdpkit became a Rust
     # crate the same day (RUST_OWNED), ctapkit and webauthnkit stay plans: each is built from the published
     # specifications, read through primarysource, and none is sequenced, so all three are untiered (0, 0) and
