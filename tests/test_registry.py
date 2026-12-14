@@ -139,7 +139,7 @@ def test_portfolio_item_15_edges_are_in_the_registry():
 
 def test_the_merged_bgp_projects_are_one_project():
     """2026-12-14: pathattr, asnkit, bgpfeed, bmpkit and routevalid, then rpslkit, became modules of bgpspy. Their old
-    directories stay on disk, so nothing here may name them: a registered name is gated and synced."""
+    repositories are deleted, so nothing here may name them: a registered name is gated and synced."""
     from projecthub.db import parser
     from projecthub.shells.data import position
 

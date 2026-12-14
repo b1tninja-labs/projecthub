@@ -286,7 +286,8 @@ EXTRA: dict[
     ),
     # Hand-written like namespy. Scaffolded 2026-12-13; on 2026-12-14 pathattr, asnkit, bgpfeed, bmpkit, routevalid
     # and then rpslkit became its modules (bgpspy/docs/merge-plan.md) and left the registry, so their old
-    # directories, still on disk, are not projects. Tier and wave are routevalid's, the earliest of those merged,
+    # names are not projects. Their repositories and directories were deleted the same day.
+    # Tier and wave are those of routevalid, the earliest of the merged projects,
     # pending the owner.
     "bgpspy": (
         "Library",
