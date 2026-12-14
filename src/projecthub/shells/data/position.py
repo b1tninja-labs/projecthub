@@ -17,19 +17,13 @@ POSITION = {
     "revokekit": (2, 2, ("asn1core", "pkix", "sigwire")),
     # Tier 2, wave 2: the routing-security cluster, anchored on rpkit.
     "rtrkit": (2, 2, ("rpkit",)),
-    "routevalid": (2, 2, ("rpkit", "rtrkit", "pathattr", "bgpfeed", "bmpkit")),
     # Tier 2, wave 4: naming and address allocation.
     "dnssd-srp": (2, 4, ("namespy",)),
     "leasespy": (2, 4, ()),
-    # Tier 3, wave 3: the routing-operations story.
-    "asnkit": (3, 3, ("rpkit", "rtrkit", "pathattr")),
-    "bgpfeed": (3, 3, ("asnkit", "pathattr")),
-    # Tier 3: solid gaps. rpslkit, bmpkit and pathattr sit in wave 3 with the routing story; lgc, turnkit, ohttp,
+    # Tier 3: solid gaps. rpslkit sits in wave 3 with the routing story; lgc, turnkit, ohttp,
     # h3tunnel, sfields and syslogkit are in no wave of PORTFOLIO.md section 7 but "the rest", which is wave 5.
-    "rpslkit": (3, 3, ()),
-    "bmpkit": (3, 3, ("pathattr",)),
-    "pathattr": (3, 3, ()),
-    "lgc": (3, 5, ("pathattr",)),
+    "rpslkit": (3, 3, ("bgpspy",)),
+    "lgc": (3, 5, ("bgpspy",)),
     "turnkit": (3, 5, ()),
     "ohttp": (3, 5, ("namespy",)),
     "h3tunnel": (3, 5, ("sfields",)),
@@ -111,12 +105,6 @@ DEPENDS_WHY = {
     "discipline of a cache server is worth nothing unless the "
     "assertions underneath it came from rpkit's repository fetch "
     "and signed-object checks",
-    ("routevalid", "rpkit"): "a validity verdict is an RPKI assertion plus its anchor, "
-    "and rpkit is the only thing in this portfolio that fetches "
-    "and validates the repository content",
-    ("routevalid", "rtrkit"): "what a router was actually told to believe is the RTR "
-    "stream, and without it there is no live state to join a "
-    "RIB dump or an observed AS path against",
     (
         "dnssd-srp",
         "namespy",
@@ -124,15 +112,6 @@ DEPENDS_WHY = {
     "record changes, so the message codec, the iterative "
     "resolver and the DNSSEC, DoT and DoH legs are namespy's "
     "and are shared rather than rebuilt",
-    ("asnkit", "rpkit"): "the question asnkit answers is which AS, on which date, and "
-    "what did RPKI say about it, and the last clause is an rpkit "
-    "assertion rather than anything derivable from a RIB dump",
-    ("asnkit", "rtrkit"): "validation state is joined at query time from the RTR feed "
-    "rtrkit holds, because a prefix's history with no state "
-    "announced for it is a lookup with no answer attached",
-    ("bgpfeed", "asnkit"): "a feed is a stream of UPDATE records until its prefixes "
-    "resolve to an AS with a date and a validation state, which "
-    "is the lookup asnkit owns",
     ("signeddata", "asn1core"): "CMS is a DER container end to end - SignedData, "
     "EnvelopedData and AuthenticatedData, their attribute "
     "sets, and the issuer and serial that identifies a signer "
@@ -192,14 +171,6 @@ DEPENDS_WHY = {
     "belongs to signeddata, so rpkit composes it rather than keeping a second reader",
     ("rpkit", "sigwire"): "signature verification goes through sigwire[verify], the "
     "strict seam over cryptography that replaced the retired sigprim",
-    ("routevalid", "pathattr"): "an origin is read from an AS_PATH, and decoding the "
-    "path attributes, AS4 and AS_TRANS included, is pathattr's job",
-    ("asnkit", "pathattr"): "MRT RIB and UPDATE records carry BGP path attributes, "
-    "which pathattr decodes",
-    ("bgpfeed", "pathattr"): "a feed's UPDATE messages carry path attributes, which "
-    "pathattr decodes rather than each consumer keeping its own",
-    ("bmpkit", "pathattr"): "a BMP Route Monitoring message wraps a BGP UPDATE whose "
-    "path attributes pathattr decodes",
     (
         "enrollkit",
         "signeddata",
@@ -241,18 +212,24 @@ DEPENDS_WHY = {
     "sigwire[verify], which is why this edge is an extra and not a core dependency",
     ("h3tunnel", "sfields"): "HTTP header and trailer values are Structured Field "
     "Values, and sfields is the one parser, so h3tunnel declares it as a runtime dependency",
-    ("lgc", "pathattr"): "the codec extra is where looking glass output becomes BGP "
-    "objects, which pathattr decodes; the extra is declared and no module imports it yet",
     ("ohttp", "namespy"): "the dns extra is where the key configuration and gateway "
     "names are resolved, which is namespy's resolver; the extra is declared and no "
     "module imports it yet",
-    ("routevalid", "bgpfeed"): "the feeds extra is where observed AS paths come from a "
-    "BGP feed, which bgpfeed supplies; it is an extra, not a core dependency",
+    # The five BGP projects became modules of bgpspy (2026-12-14). bgpspy is not a generated shell, so its
+    # own arrows live in registry.py EXTRA; their reasons are here because dep_line reads them from here.
+    ("bgpspy", "rpkit"): "bgpspy.validate and bgpspy.archive give a validity verdict, "
+    "which is an RPKI assertion plus its anchor, and rpkit is what fetches and validates "
+    "the repository content; the rpki extra declares it",
     (
-        "routevalid",
-        "bmpkit",
-    ): "the feeds extra is where observed AS paths come from BMP "
-    "monitoring, which bmpkit decodes; it is an extra, not a core dependency",
+        "bgpspy",
+        "rtrkit",
+    ): "what a router was actually told to believe is the RTR stream, "
+    "joined at query time against a RIB dump or an observed AS path; the rpki extra declares it",
+    ("lgc", "bgpspy"): "the codec extra is where looking glass output becomes BGP "
+    "objects, which bgpspy.codec decodes; the extra is declared and no module imports it yet",
+    ("rpslkit", "bgpspy"): "client.query takes a bgpspy.feeds.budget.Gate, the one "
+    "implementation of the politeness budget; the import is for typing only, so the pyproject "
+    "declares no dependency and reaches it by sibling path",
 }
 
 

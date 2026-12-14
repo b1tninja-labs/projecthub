@@ -4,7 +4,7 @@
     "certledger",
     "rpkit",
     "rtrkit",
-    "asnkit",
+    "bgpspy",
     "h3tunnel",
     "dnssd-srp",
     "turnkit",
@@ -24,11 +24,7 @@
     "revokekit",
     "enrollkit",
     "ctspy",
-    "pathattr",
-    "bmpkit",
     "rpslkit",
-    "bgpfeed",
-    "routevalid",
     "lgc",
     "miblang"
   ],
@@ -76,17 +72,6 @@
         "rpkit"
       ]
     ],
-    "routevalid": [
-      2,
-      2,
-      [
-        "rpkit",
-        "rtrkit",
-        "pathattr",
-        "bgpfeed",
-        "bmpkit"
-      ]
-    ],
     "dnssd-srp": [
       2,
       4,
@@ -99,45 +84,18 @@
       4,
       []
     ],
-    "asnkit": [
-      3,
-      3,
-      [
-        "rpkit",
-        "rtrkit",
-        "pathattr"
-      ]
-    ],
-    "bgpfeed": [
-      3,
-      3,
-      [
-        "asnkit",
-        "pathattr"
-      ]
-    ],
     "rpslkit": [
       3,
       3,
-      []
-    ],
-    "bmpkit": [
-      3,
-      3,
       [
-        "pathattr"
+        "bgpspy"
       ]
-    ],
-    "pathattr": [
-      3,
-      3,
-      []
     ],
     "lgc": [
       3,
       5,
       [
-        "pathattr"
+        "bgpspy"
       ]
     ],
     "turnkit": [

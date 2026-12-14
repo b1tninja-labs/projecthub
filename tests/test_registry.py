@@ -129,13 +129,29 @@ def test_the_generated_shells_are_all_registered():
 def test_portfolio_item_15_edges_are_in_the_registry():
     """PORTFOLIO.md section 9 item 15: the edges the generated plans and `graph` must show."""
     deps = {e.name: set(e.depends) for e in p.entries()}
-    for consumer in ("asnkit", "bmpkit", "bgpfeed", "routevalid"):
-        assert "pathattr" in deps[consumer], consumer
+    for consumer in ("lgc", "rpslkit"):
+        assert "bgpspy" in deps[consumer], consumer
     assert {"pkix", "signeddata", "sigwire"} <= deps["rpkit"]
     assert "devicespy" in deps["cwmp"]
     assert "signeddata" in deps["enrollkit"]
     assert "pkix" in deps["shaken"]
     assert "asn1core" not in deps["srtpkit"]
+
+
+def test_the_merged_bgp_projects_are_one_project():
+    """2026-12-14: pathattr, asnkit, bgpfeed, bmpkit and routevalid became modules of bgpspy. Their old
+    directories stay on disk, so nothing here may name them: a registered name is gated and synced."""
+    from projecthub.db import parser
+    from projecthub.shells.data import position
+
+    old = {"pathattr", "asnkit", "bgpfeed", "bmpkit", "routevalid"}
+    entries = {e.name: e for e in p.entries()}
+    named = set(entries) | {d for e in entries.values() for d in e.depends}
+    named |= set(PROJECTS) | set(generate.PROJECT_ORDER) | set(parser.HAND_OWNED)
+    named |= {name for edge in position.DEPENDS_WHY for name in edge}
+    assert not old & named
+    assert "bgpspy" in PROJECTS and "bgpspy" in parser.HAND_OWNED
+    assert entries["bgpspy"].depends == ("rpkit", "rtrkit")
 
 
 def test_extra_entries_carry_their_dependencies_into_the_graph():
@@ -404,10 +420,10 @@ DECLARED_EDGES = [
     ("attestkit", "ctspy", "the sigstore extra"),
     ("h3tunnel", "sfields", "dependencies"),
     ("advisoryformats", "attestkit", "dependencies"),
-    ("lgc", "pathattr", "the codec extra"),
+    ("lgc", "bgpspy", "the codec extra"),
     ("ohttp", "namespy", "the dns extra"),
-    ("routevalid", "bgpfeed", "the feeds extra"),
-    ("routevalid", "bmpkit", "the feeds extra"),
+    ("bgpspy", "rpkit", "the rpki extra"),
+    ("bgpspy", "rtrkit", "the rpki extra"),
 ]
 
 

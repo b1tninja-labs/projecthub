@@ -183,7 +183,6 @@ def bullets(items: list[str]) -> str:
 PROJECT_ORDER = (
     "rpkit",
     "rtrkit",
-    "asnkit",
     "h3tunnel",
     "dnssd-srp",
     "turnkit",
@@ -203,11 +202,7 @@ PROJECT_ORDER = (
     "revokekit",
     "enrollkit",
     "ctspy",
-    "pathattr",
-    "bmpkit",
     "rpslkit",
-    "bgpfeed",
-    "routevalid",
     "lgc",
     "miblang",
 )
