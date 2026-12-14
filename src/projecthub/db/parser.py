@@ -519,6 +519,7 @@ HAND_OWNED = (
     "localns",
     "trustatlas",
     "registrata",
+    "bgpspy",
     "winhive",
     "authroots",
     "itrust",
