@@ -145,6 +145,18 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered as a plan directory 2026-12-02, a Rust crate the same day; https://github.com/b1tninja-labs/rdpkit); requested name, one keystroke from live cdpkit, dpkit, rdkit, repkit and rtpkit",
         (),
     ),
+    # tpmkit: registered 2026-12-14 as a Rust workspace at the owner's request, beside cardkit (a TPM 2.0 speaks
+    # its own command structures, not APDUs, so it is not a cardkit crate). Untiered and unsequenced; no
+    # dependency arrow: a shared signing interface with piv-card, ctapkit and webauthnkit is a later decision.
+    "tpmkit": (
+        "Library",
+        0,
+        0,
+        "tpmkit",
+        "a TPM 2.0 protocol library in Rust: command and response marshalling, handles, sessions and authorization, with a Transport trait and no I/O in the core crate; TIS/CRB, tpmrm0, Windows TBS and simulator transports are separate crates; blocked on a TCG specification source (none is served by primarysource), publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-14; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-14",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,
