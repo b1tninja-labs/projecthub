@@ -75,3 +75,14 @@ def test_namespy_keeps_its_recorded_wording_when_it_has_code(workspace):
     text = " ".join(generate.render_plan({"name": "dnssd-srp"}).split())
     assert "**Status: exists.**" in text
     assert "proven end to end" in text
+
+
+def test_a_tier_zero_registered_project_renders_an_untiered_position(workspace):
+    from projecthub import registry
+
+    entry = next(e for e in registry.entries() if e.name == "tpmkit")
+    assert entry.tier == 0
+    text = " ".join(generate.render_plan({"name": "tpmkit"}).split())
+    assert "**Tier 0, wave 0**" in text
+    assert "Untiered" in text
+    assert "Rust crates - not tiered" in text

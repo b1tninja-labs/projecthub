@@ -65,6 +65,10 @@ TIER_NOTE = {
 
 
 WAVE_NOTE = {
+    # Registered projects only (the Rust crates): no generated shell is tier 0.
+    0: "Untiered: the portfolio does not tier its Rust crates (PORTFOLIO.md section 4, "
+    '"Rust crates - not tiered"), so this one takes no wave and none of the two active '
+    "slots until someone chooses it.",
     # A registered project outside the waves (a tool, a reference library). No generated shell is in wave 0.
     0: "unsequenced: it is in no wave of PORTFOLIO.md section 7, so it is worked on when someone chooses it",
     1: "the chokepoint and the ambient-trust hole",
