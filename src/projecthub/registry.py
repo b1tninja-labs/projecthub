@@ -298,6 +298,17 @@ EXTRA: dict[
         "PORTFOLIO.md s3 and s4; merged 2026-12-14 (bgpspy/docs/merge-plan.md); https://github.com/b1tninja/bgpspy (private)",
         ("rpkit", "rtrkit"),
     ),
+    # Hand-written. Created 2026-12-14 at the owner's request: IP address enrichment from open data, on bgpspy.
+    "ipspy": (
+        "Library",
+        0,
+        0,
+        "ipspy",
+        "what is known about an IP address: registry, origin AS, RPKI state, geofeed and DB-IP location, reverse DNS and RDAP, from open data kept on disk",
+        "PORTFOLIO.md s3; created 2026-12-14; https://github.com/b1tninja-labs/ipspy",
+        # bgpspy is the runtime dependency; namespy and registrata are the rdns and rdap extras
+        ("bgpspy", "namespy", "registrata"),
+    ),
     "registrata": (
         "Library",
         0,

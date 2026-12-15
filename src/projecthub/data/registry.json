@@ -5,6 +5,7 @@
     "rpkit",
     "rtrkit",
     "bgpspy",
+    "ipspy",
     "h3tunnel",
     "dnssd-srp",
     "turnkit",

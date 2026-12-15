@@ -423,6 +423,9 @@ DECLARED_EDGES = [
     ("ohttp", "namespy", "the dns extra"),
     ("bgpspy", "rpkit", "the rpki extra"),
     ("bgpspy", "rtrkit", "the rpki extra"),
+    ("ipspy", "bgpspy", "dependencies"),
+    ("ipspy", "namespy", "the rdns extra"),
+    ("ipspy", "registrata", "the rdap extra"),
 ]
 
 
