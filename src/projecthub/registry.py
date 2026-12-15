@@ -295,7 +295,7 @@ EXTRA: dict[
         2,
         "bgpspy",
         "BGP in pure Python: the message codec, a receive-only speaker, MRT archives, public route feeds, BMP, route validation and IRR data (RPSL)",
-        "PORTFOLIO.md s3 and s4; merged 2026-12-14 (bgpspy/docs/merge-plan.md); https://github.com/b1tninja/bgpspy (private)",
+        "PORTFOLIO.md s3 and s4; merged 2026-12-14 (bgpspy/docs/merge-plan.md); https://github.com/b1tninja-labs/bgpspy",
         ("rpkit", "rtrkit"),
     ),
     # Hand-written. Created 2026-12-14 at the owner's request: IP address enrichment from open data, on bgpspy.
