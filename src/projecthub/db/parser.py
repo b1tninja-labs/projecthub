@@ -520,7 +520,7 @@ HAND_OWNED = (
     "trustatlas",
     "registrata",
     "bgpspy",
-    "ipspy",
+    "ipcontext",
     "winhive",
     "authroots",
     "itrust",
