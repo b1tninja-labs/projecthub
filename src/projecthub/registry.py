@@ -190,6 +190,20 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (created 2026-12-16 at the owner's instruction after the Hurd image needed a VHD; crates.io name `imgkit` already taken; https://github.com/b1tninja-labs/imgkit, private)",
         (),
     ),
+    # hvworker (2026-12-17): a user-mode virtual machine monitor on the Windows Hypervisor Platform, the host side of a
+    # VM in Rust, so integration channels can be offered from our own process (Microsoft's worker is the only party
+    # seen offering them). Created at the owner's instruction after hyperward's analysis of vmiccore, vmicvdev and
+    # vmbuspiper. Untiered, unsequenced, imports nothing; a plan with a placeholder crate. No GitHub repository.
+    # Working name (D1), free on crates.io and PyPI on 2026-12-17; publish = false.
+    "hvworker": (
+        "Library",
+        0,
+        0,
+        "hvworker",
+        "a user-mode VM monitor on the Windows Hypervisor Platform: guest partitions, virtio first, VMBus and the integration services if the platform allows; plan and placeholder crate only; publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-17 at the owner's instruction; local only, no remote); name is a working choice, free on crates.io and PyPI that day, trademarks unchecked",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,
