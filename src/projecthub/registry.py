@@ -179,15 +179,15 @@ EXTRA: dict[
     ),
     # imgkit (2026-12-16): the qemu-img role in Rust. Created because a raw Debian GNU/Hurd image had to boot under
     # Hyper-V and nothing here could write a VHD. vhdkit is read-only by its own invariant, so conversion and creation
-    # live here; imgkit is meant to read through vhdkit. Untiered, unsequenced, imports nothing. No GitHub repository
-    # yet. The crates.io name is already taken (found 2026-12-16), so publish = false stays until the owner chooses.
+    # live here; imgkit is meant to read through vhdkit. Untiered, unsequenced, imports nothing. Private GitHub repository
+    # https://github.com/b1tninja-labs/imgkit created 2026-12-16. The crates.io name is already taken (found 2026-12-16), so publish = false stays until the owner chooses.
     "imgkit": (
         "Library",
         0,
         0,
         "imgkit",
         "disk image conversion and inspection in Rust, the qemu-img role: raw to fixed VHD first, then VHD and VHDX writers and qcow2; publish = false",
-        "PORTFOLIO.md s3 (created 2026-12-16 at the owner's instruction after the Hurd image needed a VHD; crates.io name `imgkit` already taken; no GitHub repository yet)",
+        "PORTFOLIO.md s3 (created 2026-12-16 at the owner's instruction after the Hurd image needed a VHD; crates.io name `imgkit` already taken; https://github.com/b1tninja-labs/imgkit, private)",
         (),
     ),
     "ctapkit": (
