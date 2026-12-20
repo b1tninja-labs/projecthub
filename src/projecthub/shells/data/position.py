@@ -39,6 +39,9 @@ POSITION = {
     # SSH-dependent projects (lgc, rdpkit, certledger). Sans-IO protocol layer, transport left
     # to the caller.
     "aiossh": (3, 5, ("asn1core", "sigwire")),
+    # Tier 3, wave 5: asyncio clients requested 2026-12-20; standard library only, no sibling dependency.
+    "asyncio-http": (3, 5, ()),
+    "asyncio-ftp": (3, 5, ()),
     # Tier 3, wave 2: certificate-shaped, so gated on the substrate.
     "signeddata": (3, 2, ("asn1core", "pkix", "sigwire")),
     # Tier 4, wave 5: the rest, in tier order, one at a time.

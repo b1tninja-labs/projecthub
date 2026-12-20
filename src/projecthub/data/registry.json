@@ -31,7 +31,9 @@
     "routevalid",
     "lgc",
     "miblang",
-    "aiossh"
+    "aiossh",
+    "asyncio-http",
+    "asyncio-ftp"
   ],
   "position": {
     "rpkit": [
@@ -247,6 +249,16 @@
         "asn1core",
         "sigwire"
       ]
+    ],
+    "asyncio-http": [
+      3,
+      5,
+      []
+    ],
+    "asyncio-ftp": [
+      3,
+      5,
+      []
     ]
   }
 }

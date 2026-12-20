@@ -19,7 +19,7 @@ import pytest
 
 from projecthub.shells import generate
 from projecthub import paths
-from projecthub.shells.data import certificate, naming, position, routing, ssh
+from projecthub.shells.data import aioclients, certificate, naming, position, routing, ssh
 
 PKG = pathlib.Path(generate.__file__).resolve().parent
 SRC = PKG.parents[1]
@@ -310,7 +310,11 @@ def test_shells_data_is_data_only():
 
 
 def test_every_project_lives_in_exactly_one_cluster_in_the_recorded_order():
-    names = [p["name"] for m in (routing, naming, certificate, ssh) for p in m.PROJECTS]
+    names = [
+        p["name"]
+        for m in (routing, naming, certificate, ssh, aioclients)
+        for p in m.PROJECTS
+    ]
     assert len(names) == len(set(names))
     assert sorted(names) == sorted(generate.PROJECT_ORDER)
     assert [p["name"] for p in generate.ALL_PROJECTS] == list(generate.PROJECT_ORDER)
@@ -339,6 +343,6 @@ def test_the_clusters_hold_what_their_work_packages_edit():
     # has to say so here rather than fail as an unexplained diff.
     assert len(routing.PROJECTS) == 10
     assert len(naming.PROJECTS) == 11
-    for module in (routing, naming, certificate, ssh):
+    for module in (routing, naming, certificate, ssh, aioclients):
         own = {p["name"] for p in module.PROJECTS}
         assert set(module.OPEN_QUESTIONS) <= own, module.__name__
