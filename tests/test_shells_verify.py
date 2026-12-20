@@ -200,3 +200,16 @@ def test_warnings_are_printed_and_never_fail_the_run(monkeypatch, tmp_path, caps
     out = capsys.readouterr().out
     assert "WARN mypy not strict (1): demo" in out
     assert "WARN requires-python excludes 3.12.0 (1): demo" in out
+
+
+def test_package_name_follows_the_wheel_not_the_directory(tmp_path):
+    (tmp_path / "asyncio_ssh").mkdir()
+    (tmp_path / "pyproject.toml").write_text(
+        '[tool.hatch.build.targets.wheel]\npackages = ["asyncio_ssh"]\n',
+        encoding="utf-8",
+    )
+    assert verify.package_name(tmp_path, "aiossh") == "asyncio_ssh"
+
+
+def test_package_name_falls_back_to_the_directory_name(tmp_path):
+    assert verify.package_name(tmp_path, "my-proj") == "my_proj"

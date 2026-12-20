@@ -136,6 +136,31 @@ def _text(data: str | bytes | None) -> str:
     return data or ""
 
 
+def package_name(cwd: Path, name: str) -> str:
+    """The import package: what the wheel declares, else the directory name with `-` as `_`.
+
+    A project may be published under a name that differs from its directory (`aiossh/` ships the
+    `asyncio_ssh` package), so the directory name is only the fallback.
+    """
+    try:
+        data = tomllib.loads((cwd / "pyproject.toml").read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return name.replace("-", "_")
+    wheel = (
+        data.get("tool", {})
+        .get("hatch", {})
+        .get("build", {})
+        .get("targets", {})
+        .get("wheel", {})
+    )
+    packages = wheel.get("packages")
+    if isinstance(packages, list) and packages and isinstance(packages[0], str):
+        first = packages[0]
+        if (cwd / first).is_dir():
+            return first
+    return name.replace("-", "_")
+
+
 def mypy_targets(cwd: Path, pkg: str) -> list[str]:
     """The package and its tests: a test that calls the API wrongly is a type error mypy can see."""
     return [pkg, "tests"] if (cwd / "tests").is_dir() else [pkg]
@@ -342,7 +367,7 @@ def main(argv: list[str] | None = None) -> int:
             skipped.append(name)
             continue
         checked += 1
-        pkg = name.replace("-", "_")
+        pkg = package_name(cwd, name)
         specs = [
             ("compile", ["-m", "compileall", "-q", pkg]),
             (
