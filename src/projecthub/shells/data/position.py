@@ -35,6 +35,10 @@ POSITION = {
     "h3tunnel": (3, 5, ("sfields",)),
     "sfields": (3, 5, ()),
     "syslogkit": (3, 5, ()),
+    # Tier 3, wave 5: SSH transport, requested 2026-12-08 for aiogit and the portfolio's
+    # SSH-dependent projects (lgc, rdpkit, certledger). Sans-IO protocol layer, transport left
+    # to the caller.
+    "aiossh": (3, 5, ("asn1core", "sigwire")),
     # Tier 3, wave 2: certificate-shaped, so gated on the substrate.
     "signeddata": (3, 2, ("asn1core", "pkix", "sigwire")),
     # Tier 4, wave 5: the rest, in tier order, one at a time.
@@ -245,6 +249,10 @@ DEPENDS_WHY = {
     "sigwire[verify], which is why this edge is an extra and not a core dependency",
     ("h3tunnel", "sfields"): "HTTP header and trailer values are Structured Field "
     "Values, and sfields is the one parser, so h3tunnel declares it as a runtime dependency",
+    ("aiossh", "asn1core"): "SSH host keys and key exchange payloads are DER and ASN.1 structures, "
+    "and aiossh decodes them through asn1core rather than keeping a second reader",
+    ("aiossh", "sigwire"): "host key verification and the key exchange signature go through "
+    "sigwire[verify], the strict seam over cryptography, so aiossh owns no verifier of its own",
     ("lgc", "pathattr"): "the codec extra is where looking glass output becomes BGP "
     "objects, which pathattr decodes; the extra is declared and no module imports it yet",
     ("ohttp", "namespy"): "the dns extra is where the key configuration and gateway "

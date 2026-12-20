@@ -29,7 +29,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from projecthub import paths
-from projecthub.shells.data import certificate, naming, routing
+from projecthub.shells.data import certificate, naming, routing, ssh
 from projecthub.shells.data.position import (
     CANDIDATE_EDGES,
     CANDIDATE_NOTE,
@@ -210,13 +210,14 @@ PROJECT_ORDER = (
     "routevalid",
     "lgc",
     "miblang",
+    "aiossh",
 )
 
 
 def load_projects() -> list[dict[str, Any]]:
     """Every project of every cluster, in PROJECT_ORDER, refusing a duplicate or an unlisted name."""
     by_name: dict[str, dict[str, Any]] = {}
-    for module in (routing, naming, certificate):
+    for module in (routing, naming, certificate, ssh):
         for project in module.PROJECTS:
             if project["name"] in by_name:
                 raise ValueError(
@@ -236,6 +237,7 @@ OPEN_QUESTIONS = {
     **routing.OPEN_QUESTIONS,
     **naming.OPEN_QUESTIONS,
     **certificate.OPEN_QUESTIONS,
+    **ssh.OPEN_QUESTIONS,
 }
 
 

@@ -30,7 +30,8 @@
     "bgpfeed",
     "routevalid",
     "lgc",
-    "miblang"
+    "miblang",
+    "aiossh"
   ],
   "position": {
     "rpkit": [
@@ -237,6 +238,14 @@
       [
         "asn1core",
         "primarysource"
+      ]
+    ],
+    "aiossh": [
+      3,
+      5,
+      [
+        "asn1core",
+        "sigwire"
       ]
     ]
   }
