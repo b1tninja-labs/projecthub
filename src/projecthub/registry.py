@@ -204,6 +204,17 @@ EXTRA: dict[
         "PORTFOLIO.md s3 and s10 (registered 2026-12-17 at the owner's instruction; local only, no remote); name is a working choice, free on crates.io and PyPI that day, trademarks unchecked",
         (),
     ),
+    # cabkit: registered 2026-12-20 at the owner's instruction (symkit session) as a Rust workspace, the sibling of the Python
+    # cabread. Untiered, unsequenced, no dependency arrow. Private repository https://github.com/b1tninja-labs/cabkit.
+    "cabkit": (
+        "Library",
+        0,
+        0,
+        "cabkit",
+        "a bounded, sans-I/O reader for Microsoft cabinet (MSCF) files in safe Rust: MSZIP, LZX with state across CFDATA blocks, decompression-bomb limits; plan and scaffold only; publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-20; private repository https://github.com/b1tninja-labs/cabkit); behavioural reference D:/code/cabread; name free on crates.io and PyPI 2026-12-20",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,

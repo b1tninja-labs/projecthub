@@ -585,6 +585,7 @@ RUST_OWNED = (
     "rdpkit",
     "imgkit",
     "hvworker",
+    "cabkit",
     "wasihost",
     "sspikit",
 )
