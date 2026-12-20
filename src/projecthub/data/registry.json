@@ -30,7 +30,9 @@
     "bgpfeed",
     "routevalid",
     "lgc",
-    "miblang"
+    "miblang",
+    "asyncio-http",
+    "asyncio-ftp"
   ],
   "position": {
     "rpkit": [
@@ -238,6 +240,16 @@
         "asn1core",
         "primarysource"
       ]
+    ],
+    "asyncio-http": [
+      3,
+      5,
+      []
+    ],
+    "asyncio-ftp": [
+      3,
+      5,
+      []
     ]
   }
 }
