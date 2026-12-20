@@ -157,6 +157,27 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered 2026-12-14; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-14",
         (),
     ),
+    # yubikeykit and vtpmkit: registered 2026-12-20 as Rust workspaces at the owner's request, for the passkey,
+    # smart-card, virtual TPM, CCID and YubiKey work. Untiered and unsequenced; no dependency arrow: whether
+    # yubikeykit takes a path dependency on cardkit and vtpmkit on tpmkit is decision D3 in each ROADMAP.md.
+    "yubikeykit": (
+        "Library",
+        0,
+        0,
+        "yubikeykit",
+        "the Yubico-specific parts of a YubiKey as typed, I/O-free Rust: the management and one-time-password interfaces, the OATH applet and Yubico's additions to PIV; CCID, APDU and standard PIV stay in cardkit, FIDO in ctapkit; blocked on a Yubico source (none is served by primarysource), publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-20; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-20",
+        (),
+    ),
+    "vtpmkit": (
+        "Library",
+        0,
+        0,
+        "vtpmkit",
+        "a software TPM 2.0 device in Rust: the end of tpmkit's wire that receives a command buffer and returns a response buffer, for tests, a TPM-backed signing seam and lab use; never presented as hardware, memory only unless decided otherwise, publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-20; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-20",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,
