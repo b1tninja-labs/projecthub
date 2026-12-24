@@ -178,6 +178,17 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered 2026-12-20; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-20",
         (),
     ),
+    # gpgkit: registered 2026-12-23 at the owner's request. Untiered and unsequenced; no dependency arrow yet (the
+    # owner said it may use cryptokit).
+    "gpgkit": (
+        "Library",
+        0,
+        0,
+        "gpgkit",
+        "GnuPG and OpenPGP card protocols as typed, I/O-free Rust; CCID and APDU stay in cardkit, Yubico's additions in ybkit, OpenPGP packets in pgpenv; blocked on the OpenPGP card specification (not served by primarysource), publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-23; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-23",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,
