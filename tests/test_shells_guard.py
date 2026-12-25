@@ -19,7 +19,14 @@ import pytest
 
 from projecthub.shells import generate
 from projecthub import paths
-from projecthub.shells.data import aioclients, certificate, naming, position, routing, ssh
+from projecthub.shells.data import (
+    aioclients,
+    certificate,
+    naming,
+    position,
+    routing,
+    ssh,
+)
 
 PKG = pathlib.Path(generate.__file__).resolve().parent
 SRC = PKG.parents[1]

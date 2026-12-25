@@ -531,7 +531,6 @@ HAND_OWNED = (
     "aeawire",
     "wimwire",
     "cabread",
-    "regfwire",
     "udfvol",
     "asn1wire",
     "techlinekit",

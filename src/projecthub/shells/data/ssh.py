@@ -130,11 +130,26 @@ PROJECTS: list[dict[str, Any]] = [
                 "packet",
                 "binary packet protocol: framing, encryption, MAC, compression (RFC 4253)",
             ),
-            ("kex", "key exchange: curve25519, diffie-hellman groups, algorithm negotiation (RFC 4253, RFC 5647)"),
-            ("hostkey", "host key parsing, fingerprints and the verification interface (RFC 4251)"),
-            ("channels", "channel multiplexing: open, window adjust, data, extended, close (RFC 4254)"),
-            ("transport", "the transport state machine: version exchange, algorithm negotiation (RFC 4251)"),
-            ("algorithms", "the algorithm registry: what is offered, what is accepted (RFC 4250)"),
+            (
+                "kex",
+                "key exchange: curve25519, diffie-hellman groups, algorithm negotiation (RFC 4253, RFC 5647)",
+            ),
+            (
+                "hostkey",
+                "host key parsing, fingerprints and the verification interface (RFC 4251)",
+            ),
+            (
+                "channels",
+                "channel multiplexing: open, window adjust, data, extended, close (RFC 4254)",
+            ),
+            (
+                "transport",
+                "the transport state machine: version exchange, algorithm negotiation (RFC 4251)",
+            ),
+            (
+                "algorithms",
+                "the algorithm registry: what is offered, what is accepted (RFC 4250)",
+            ),
             ("auth", "authentication methods: publickey, password, none (RFC 4254)"),
             ("sansio", "pure state machines for testing without a socket"),
         ],

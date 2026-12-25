@@ -91,11 +91,30 @@ PROJECTS: list[dict[str, Any]] = [
         ],
         "mods": [
             ("client", "request, redirects, deadline (RFC 9110)"),
-            ("framing", "status line, header fields, content-length and chunked bodies (RFC 9112)"),
+            (
+                "framing",
+                "status line, header fields, content-length and chunked bodies (RFC 9112)",
+            ),
         ],
         "api": [
-            ("client", "def", "request", "method: str, url: str", "Response", "RFC 9110", "M1"),
-            ("framing", "def", "read_body", "reader, headers", "bytes", "RFC 9112", "M1"),
+            (
+                "client",
+                "def",
+                "request",
+                "method: str, url: str",
+                "Response",
+                "RFC 9110",
+                "M1",
+            ),
+            (
+                "framing",
+                "def",
+                "read_body",
+                "reader, headers",
+                "bytes",
+                "RFC 9112",
+                "M1",
+            ),
         ],
         "steps": [
             "M1 request and response over one connection, content-length and chunked bodies, redirects, one deadline",
@@ -195,15 +214,34 @@ PROJECTS: list[dict[str, Any]] = [
         ],
         "mods": [
             ("reply", "the control reply grammar, single and multi-line (RFC 959)"),
-            ("control", "the control connection and command sequencing (RFC 959, RFC 2389)"),
+            (
+                "control",
+                "the control connection and command sequencing (RFC 959, RFC 2389)",
+            ),
             ("data", "passive data connections: PASV and EPSV (RFC 959, RFC 2428)"),
             ("listing", "MLST and MLSD facts (RFC 3659)"),
             ("tls", "AUTH TLS, PBSZ and PROT (RFC 4217)"),
         ],
         "api": [
-            ("reply", "def", "parse_reply", "lines: list[bytes]", "Reply", "RFC 959", "M1"),
+            (
+                "reply",
+                "def",
+                "parse_reply",
+                "lines: list[bytes]",
+                "Reply",
+                "RFC 959",
+                "M1",
+            ),
             ("data", "def", "parse_epsv", "text: str", "int", "RFC 2428", "M2"),
-            ("listing", "def", "parse_mlsd_line", "line: str", "Entry", "RFC 3659", "M3"),
+            (
+                "listing",
+                "def",
+                "parse_mlsd_line",
+                "line: str",
+                "Entry",
+                "RFC 3659",
+                "M3",
+            ),
         ],
         "steps": [
             "M1 reply grammar and the control connection: login, PWD, CWD, QUIT",

@@ -252,9 +252,15 @@ DEPENDS_WHY = {
     "sigwire[verify], which is why this edge is an extra and not a core dependency",
     ("h3tunnel", "sfields"): "HTTP header and trailer values are Structured Field "
     "Values, and sfields is the one parser, so h3tunnel declares it as a runtime dependency",
-    ("aiossh", "asn1core"): "SSH host keys and key exchange payloads are DER and ASN.1 structures, "
+    (
+        "aiossh",
+        "asn1core",
+    ): "SSH host keys and key exchange payloads are DER and ASN.1 structures, "
     "and aiossh decodes them through asn1core rather than keeping a second reader",
-    ("aiossh", "sigwire"): "host key verification and the key exchange signature go through "
+    (
+        "aiossh",
+        "sigwire",
+    ): "host key verification and the key exchange signature go through "
     "sigwire[verify], the strict seam over cryptography, so aiossh owns no verifier of its own",
     ("lgc", "pathattr"): "the codec extra is where looking glass output becomes BGP "
     "objects, which pathattr decodes; the extra is declared and no module imports it yet",
