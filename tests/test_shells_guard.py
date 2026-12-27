@@ -336,7 +336,7 @@ def test_the_clusters_hold_what_their_work_packages_edit():
         "signeddata",
         "pgpenv",
         "shaken",
-        "srtpkit",
+        "srtpy",
     }
     assert {p["name"] for p in routing.PROJECTS} >= {
         "rpkit",

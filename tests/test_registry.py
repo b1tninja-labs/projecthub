@@ -135,7 +135,7 @@ def test_portfolio_item_15_edges_are_in_the_registry():
     assert "devicespy" in deps["cwmp"]
     assert "signeddata" in deps["enrollkit"]
     assert "pkix" in deps["shaken"]
-    assert "asn1core" not in deps["srtpkit"]
+    assert "asn1core" not in deps["srtpy"]
 
 
 def test_extra_entries_carry_their_dependencies_into_the_graph():

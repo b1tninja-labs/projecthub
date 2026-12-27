@@ -189,14 +189,14 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered 2026-12-23; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-23",
         (),
     ),
-    # stunkit: registered 2026-12-27 at the owner's request, a Rust crate with the STUN core built. Untiered and
+    # stunkit: registered 2026-12-27 at the owner's request, a Rust crate. Untiered and
     # unsequenced; no dependency arrow: its one dependency, cryptokit, exists. turnkit (Python) is not one.
     "stunkit": (
         "Library",
         0,
         0,
         "stunkit",
-        "STUN, TURN and ICE in Rust: a sans-I/O codec and state machines plus the stunrelay relay server; the STUN core is built, TURN and ICE are not, publish = false",
+        "STUN, TURN and ICE in Rust: a sans-I/O codec and state machines plus the stunrelay relay server; STUN and the TURN state machines built, the relay program and ICE agent not, publish = false",
         "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-27",
         (),
     ),
@@ -220,6 +220,17 @@ EXTRA: dict[
         "sctpkit",
         "SCTP in Rust: a sans-I/O association over a packet transport such as DTLS; the codec and establishment are built, user data and data channels are not, publish = false",
         "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-27",
+        (),
+    ),
+    # srtpkit: registered 2026-12-27 at the owner's request, a Rust crate that took the name from the Python
+    # project (now srtpy). Untiered and unsequenced; no dependency arrow: its one dependency, cryptokit, exists.
+    "srtpkit": (
+        "Library",
+        0,
+        0,
+        "srtpkit",
+        "SRTP and SRTCP in Rust: a sans-I/O, no_std sender and receiver for the DTLS-SRTP profiles that refuses nonce reuse; MKI, header extension encryption and Cryptex are not built, publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); the name was the Python project's until it was renamed srtpy",
         (),
     ),
     "ctapkit": (

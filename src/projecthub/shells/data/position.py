@@ -50,7 +50,7 @@ POSITION = {
     "pgpenv": (4, 5, ("asn1core", "sigwire")),
     "enrollkit": (4, 5, ("asn1core", "pkix", "signeddata", "sigwire")),
     "shaken": (4, 5, ("asn1core", "pkix")),
-    "srtpkit": (4, 5, ()),
+    "srtpy": (4, 5, ()),
     "cwmp": (4, 5, ("devicespy",)),
     "devicespy": (4, 5, ()),
     # Tier 4, wave 5: created against the no-new-shells rule on 2026-11-07, which is why
@@ -174,7 +174,7 @@ DEPENDS_WHY = {
     "originating provider publishes at its x5u, and parsing that "
     "certificate is asn1core's job, not shaken's",
     (
-        "srtpkit",
+        "srtpy",
         "asn1core",
     ): "RFC 5764 key establishment presents certificates, and SRTP "
     "keys are only as strong as the identity that negotiated "

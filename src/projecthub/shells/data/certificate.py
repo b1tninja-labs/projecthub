@@ -657,9 +657,9 @@ PROJECTS: list[dict[str, Any]] = [
         "cli": "shaken verify --request capture.txt --ca ./sti-ca.pem",
     },
     {
-        "name": "srtpkit",
-        "pkg": "srtpkit",
-        "title": "srtpkit -- SRTP and SRTCP in pure Python",
+        "name": "srtpy",
+        "pkg": "srtpy",
+        "title": "srtpy -- SRTP and SRTCP in pure Python",
         "desc": "SRTP protection and recovery, key derivation, replay databases, the AES-GCM "
         "profile, SRTCP and DTLS-SRTP key export",
         "kw": ["srtp", "rtp", "rtcp", "media", "aead", "rfc3711", "rfc7714", "rfc5764"],
@@ -669,7 +669,7 @@ PROJECTS: list[dict[str, Any]] = [
             "native SRTP, so a Python media service either depends on that or transmits in the "
             "clear. RFC 3711 defines the transform, RFC 7714 the AEAD profile that should be "
             "used for new deployments, and RFC 5764 the DTLS key establishment that a modern "
-            "signalling path expects. srtpkit is deliberately the transform and the key "
+            "signalling path expects. srtpy is deliberately the transform and the key "
             "handling, not a media stack.",
         ),
         "docs": [
@@ -859,7 +859,7 @@ PROJECTS: list[dict[str, Any]] = [
             "M6 publication: 0.1.0 with a loopback call against a real RTP stack",
         ],
         "extras": {"crypto": [("cryptography", "42.0")], "rtp": [("aiortp", "0.8")]},
-        "cli": "python -m srtpkit bench --profile AES_128_GCM",
+        "cli": "python -m srtpy bench --profile AES_128_GCM",
     },
     {
         "name": "pkix",
@@ -1674,7 +1674,7 @@ OPEN_QUESTIONS: dict[str, list[str]] = {
         "how x5u retrieval is bounded so a verifier cannot be turned into a traffic amplifier",
         "M5 (interop against a captured carrier trace) has no api row: add a row for it or drop the rung (D24)",
     ],
-    "srtpkit": [
+    "srtpy": [
         "which profiles are negotiable by default once RFC 3711 and RFC 7714 are applied",
     ],
     "revokekit": [

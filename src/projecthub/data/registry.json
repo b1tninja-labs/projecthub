@@ -19,7 +19,7 @@
     "syslogkit",
     "sfields",
     "shaken",
-    "srtpkit",
+    "srtpy",
     "pkix",
     "revokekit",
     "enrollkit",
@@ -217,7 +217,7 @@
         "pkix"
       ]
     ],
-    "srtpkit": [
+    "srtpy": [
       4,
       5,
       []

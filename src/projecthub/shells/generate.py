@@ -198,7 +198,7 @@ PROJECT_ORDER = (
     "syslogkit",
     "sfields",
     "shaken",
-    "srtpkit",
+    "srtpy",
     "pkix",
     "revokekit",
     "enrollkit",
