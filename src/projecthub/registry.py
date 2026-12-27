@@ -207,7 +207,7 @@ EXTRA: dict[
         0,
         0,
         "sdpkit",
-        "SDP in Rust: a sans-I/O, no_std parser and writer with typed ICE, DTLS and SCTP attributes, usable by any protocol; offer/answer and RTP media attributes are not built, publish = false",
+        "SDP in Rust: a sans-I/O, no_std parser and writer with typed ICE, DTLS, SCTP and RTP media attributes, BUNDLE resolution and trickle ICE fragments, usable by any protocol; offer/answer is not built, publish = false",
         "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-27",
         (),
     ),
