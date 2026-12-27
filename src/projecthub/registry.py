@@ -189,6 +189,28 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered 2026-12-23; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-23",
         (),
     ),
+    # stunkit: registered 2026-12-27 at the owner's request, a Rust crate with the STUN core built. Untiered and
+    # unsequenced; no dependency arrow: its one dependency, cryptokit, exists. turnkit (Python) is not one.
+    "stunkit": (
+        "Library",
+        0,
+        0,
+        "stunkit",
+        "STUN, TURN and ICE in Rust: a sans-I/O codec and state machines plus the stunrelay relay server; the STUN core is built, TURN and ICE are not, publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-27",
+        (),
+    ),
+    # sdpkit: registered 2026-12-27 at the owner's request, a Rust crate with the first milestone built. Untiered
+    # and unsequenced; no dependency arrow: it has none.
+    "sdpkit": (
+        "Library",
+        0,
+        0,
+        "sdpkit",
+        "SDP in Rust: a sans-I/O, no_std parser and writer with typed ICE, DTLS and SCTP attributes, usable by any protocol; offer/answer and RTP media attributes are not built, publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-27",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,
