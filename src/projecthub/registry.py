@@ -211,6 +211,17 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-27",
         (),
     ),
+    # sctpkit: registered 2026-12-27 at the owner's request, a Rust crate with the first milestone built. Untiered
+    # and unsequenced; no dependency arrow: its one dependency, cryptokit, exists.
+    "sctpkit": (
+        "Library",
+        0,
+        0,
+        "sctpkit",
+        "SCTP in Rust: a sans-I/O association over a packet transport such as DTLS; the codec and establishment are built, user data and data channels are not, publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-27",
+        (),
+    ),
     "ctapkit": (
         "Plan",
         0,
