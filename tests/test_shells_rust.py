@@ -183,6 +183,14 @@ def test_agents_file_lists_the_four_commands_and_ci_runs_them():
     assert "rust-toolchain@1.85" in text(files, ".github/workflows/ci.yml")
 
 
+@pytest.mark.parametrize("workspace", [False, True])
+def test_msrv_job_names_the_toolchain_over_rust_toolchain_toml(workspace):
+    ci = text(rust.render("my-crate", workspace=workspace), ".github/workflows/ci.yml")
+    msrv = ci.split("\n  msrv:\n")[1]
+    assert f"- run: cargo +{rust.MSRV} test\n" in msrv
+    assert "- run: cargo test" not in msrv
+
+
 def test_workspace_layout_inherits_from_the_root():
     files = rust.render("my-crate", workspace=True)
     root = tomllib.loads(text(files, "Cargo.toml"))
