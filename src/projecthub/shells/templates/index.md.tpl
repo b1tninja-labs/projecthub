@@ -68,7 +68,7 @@ after people install it costs more than choosing a distinctive one at the start.
 | ACS | cwmp | tr069 is a registered-but-empty squat |
 | Certificate transparency | ctspy | ctlog, ctkit, sct and transparency all belong to unrelated projects |
 | X.509 validation | pkix | x509 is a 2017 squat and x509kit is a live project with different scope |
-| BGP codec | pathattr | bgpkit collides with a tool brand, bgpspy with a service brand, ribkit is vague |
+| BGP | bgpspy | bgpkit collides with a tool brand, ribkit is vague; bgpspy shares a service brand and was chosen by the owner |
 | EPP | eppclient or domainreg | epp dead since 2017, python-epp an empty squat, pyepp live since this survey |
 
 ## Shared conventions

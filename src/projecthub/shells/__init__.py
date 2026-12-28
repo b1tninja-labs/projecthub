@@ -4,7 +4,7 @@
     verify     the five gates across the generated projects, or the Rust gates on a Cargo project
     names      whether a PyPI or crates.io name is really free
     hygiene    refuse a staged commit that drops a markdown heading or adds scratch
-    hook       what the installed git hook runs (`hook pre-commit`)
+    hook       what the installed git hooks run (`hook pre-commit`, `hook commit-msg FILE`)
     rust       create a Cargo crate or workspace from templates/rust/
     workspace  declared sibling dependencies, and the commands that bootstrap a fresh clone
 

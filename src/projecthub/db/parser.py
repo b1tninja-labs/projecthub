@@ -519,6 +519,8 @@ HAND_OWNED = (
     "localns",
     "trustatlas",
     "registrata",
+    "bgpspy",
+    "ipcontext",
     "winhive",
     "authroots",
     "itrust",
@@ -538,6 +540,7 @@ HAND_OWNED = (
     "ctapkit",
     "webauthnkit",
     "pkikit",
+    "registries",
     "projecthub",
 )
 
@@ -577,6 +580,7 @@ RUST_OWNED = (
     "mode06kit",
     "gmdtcdb",
     "gmdiag",
+    "cryptokit",
     "spskit",
     "vcikit",
     "rdpkit",
@@ -587,6 +591,10 @@ RUST_OWNED = (
     "sdpkit",
     "sctpkit",
     "srtpkit",
+    "imgkit",
+    "hvworker",
+    "wasihost",
+    "sspikit",
 )
 # Where a project keeps rows besides its matrix file: glob patterns relative to the project directory. The
 # matrix file then holds only what spans the fragments. A project absent here has one matrix file.

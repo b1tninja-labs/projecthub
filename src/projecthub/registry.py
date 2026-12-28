@@ -131,6 +131,27 @@ EXTRA: dict[
         "PORTFOLIO.md s5, 2026-11-16; requested name, one keystroke from live trust and vtrust",
         ("archivekit", "plistwire", "aeawire", "udifwire", "apfswire", "img4wire"),
     ),
+    # Scaffolded 2026-12-12 to hold the primitives tlskit, sshkit and rdpkit need. No arrow until the owner decides
+    # that tlskit depends on it (cryptokit/ROADMAP.md, D1 and D2).
+    "cryptokit": (
+        "Library",
+        0,
+        0,
+        "cryptokit",
+        "cryptographic primitives in Rust, to be moved out of tlskit so that each consumer takes only its pieces: hashes, ciphers, public key and post-quantum; no third-party dependency; nothing implemented; publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-12; https://github.com/b1tninja-labs/cryptokit, public); name picked by the owner, free on crates.io that day, taken on PyPI and npm, shared with Apple CryptoKit, trademarks unchecked",
+        (),
+    ),
+    # Scaffolded 2026-12-13. rdpkit's Windows host tool is the intended consumer; no arrow until it depends on it.
+    "sspikit": (
+        "Library",
+        0,
+        0,
+        "sspikit",
+        "a safe Rust API over Windows SSPI, client and server, for Negotiate, Kerberos and NTLM with the current user's credentials; no third-party dependency; Kerberos not yet run; publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-13; local only, no remote); free on crates.io, PyPI and npm that day, NuGet and trademarks unchecked",
+        (),
+    ),
     # The RDP, CTAP and WebAuthn kits were registered as plan directories (2026-12-02); rdpkit became a Rust
     # crate the same day (RUST_OWNED), ctapkit and webauthnkit stay plans: each is built from the published
     # specifications, read through primarysource, and none is sequenced, so all three are untiered (0, 0) and
@@ -231,6 +252,44 @@ EXTRA: dict[
         "srtpkit",
         "SRTP and SRTCP in Rust: a sans-I/O, no_std sender and receiver for the DTLS-SRTP profiles that refuses nonce reuse; MKI, header extension encryption and Cryptex are not built, publish = false",
         "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); the name was the Python project's until it was renamed srtpy",
+        (),
+    ),
+    # Host, protocol, client and a preview1 proof (2026-12-06), public since 2026-12-12. rdpkit consumes it and does not need it to deliver, so no
+    # arrow in either direction.
+    "wasihost": (
+        "Library",
+        0,
+        0,
+        "wasihost",
+        "a loopback host that grants named, versioned capabilities to a WebAssembly app in the browser over one WebSocket, with the client the app links in; publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-06; b1tninja-labs/wasihost public since 2026-12-12); name chosen by the owner, free on crates.io, npm and PyPI that day, trademarks unchecked",
+        (),
+    ),
+    # imgkit (2026-12-16): the qemu-img role in Rust. Created because a raw Debian GNU/Hurd image had to boot under
+    # Hyper-V and nothing here could write a VHD. vhdkit is read-only by its own invariant, so conversion and creation
+    # live here; imgkit is meant to read through vhdkit. Untiered, unsequenced, imports nothing. Private GitHub repository
+    # https://github.com/b1tninja-labs/imgkit created 2026-12-16. The crates.io name is already taken (found 2026-12-16), so publish = false stays until the owner chooses.
+    "imgkit": (
+        "Library",
+        0,
+        0,
+        "imgkit",
+        "disk image conversion and inspection in Rust, the qemu-img role: raw to fixed VHD first, then VHD and VHDX writers and qcow2; publish = false",
+        "PORTFOLIO.md s3 (created 2026-12-16 at the owner's instruction after the Hurd image needed a VHD; crates.io name `imgkit` already taken; https://github.com/b1tninja-labs/imgkit, private)",
+        (),
+    ),
+    # hvworker (2026-12-17): a user-mode virtual machine monitor on the Windows Hypervisor Platform, the host side of a
+    # VM in Rust, so integration channels can be offered from our own process (Microsoft's worker is the only party
+    # seen offering them). Created at the owner's instruction after hyperward's analysis of vmiccore, vmicvdev and
+    # vmbuspiper. Untiered, unsequenced, imports nothing; a plan with a placeholder crate. No GitHub repository.
+    # Working name (D1), free on crates.io and PyPI on 2026-12-17; publish = false.
+    "hvworker": (
+        "Library",
+        0,
+        0,
+        "hvworker",
+        "a user-mode VM monitor on the Windows Hypervisor Platform: guest partitions, virtio first, VMBus and the integration services if the platform allows; plan and placeholder crate only; publish = false",
+        "PORTFOLIO.md s3 and s10 (registered 2026-12-17 at the owner's instruction; local only, no remote); name is a working choice, free on crates.io and PyPI that day, trademarks unchecked",
         (),
     ),
     "ctapkit": (
@@ -348,6 +407,31 @@ EXTRA: dict[
         "udfvol",
         "ECMA-167 3rd edition volumes; the UDF revisions in ECMA TR/112 are not read yet",
         "reader landed 2026-11-17 against the imported ECMA-167 3rd edition; name free (snapshot 936266)",
+    ),
+    # Hand-written like namespy. Scaffolded 2026-12-13; on 2026-12-14 pathattr, asnkit, bgpfeed, bmpkit, routevalid
+    # and then rpslkit became its modules (bgpspy/docs/merge-plan.md) and left the registry, so their old
+    # names are not projects. Their repositories and directories were deleted the same day.
+    # Tier and wave are those of routevalid, the earliest of the merged projects,
+    # pending the owner.
+    "bgpspy": (
+        "Library",
+        2,
+        2,
+        "bgpspy",
+        "BGP in pure Python: the message codec, a receive-only speaker, MRT archives, public route feeds, BMP, route validation and IRR data (RPSL)",
+        "PORTFOLIO.md s3 and s4; merged 2026-12-14 (bgpspy/docs/merge-plan.md); https://github.com/b1tninja-labs/bgpspy",
+        ("rpkit", "rtrkit"),
+    ),
+    # Hand-written. Created 2026-12-14 at the owner's request: IP address enrichment from open data, on bgpspy.
+    "ipcontext": (
+        "Library",
+        0,
+        0,
+        "ipcontext",
+        "what is known about an IP address: registry, origin AS, RPKI state, geofeed and DB-IP location, reverse DNS and RDAP, from open data kept on disk",
+        "PORTFOLIO.md s3; created 2026-12-14; https://github.com/b1tninja-labs/ipcontext",
+        # bgpspy is the runtime dependency; namespy and registrata are the rdns and rdap extras
+        ("bgpspy", "namespy", "registrata"),
     ),
     "registrata": (
         "Library",
