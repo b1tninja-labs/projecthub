@@ -217,7 +217,7 @@ EXTRA: dict[
         0,
         0,
         "stunkit",
-        "STUN, TURN and ICE in Rust: a sans-I/O codec and state machines plus the stunrelay relay server; STUN, the TURN state machines and the ICE agent built, the relay program not, publish = false",
+        "STUN, TURN and ICE in Rust: a sans-I/O codec and state machines plus the stunrelay relay server; STUN, TURN, the ICE agent and the stunrelay relay built, publish = false",
         "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, crates.io name free on 2026-12-27",
         (),
     ),
