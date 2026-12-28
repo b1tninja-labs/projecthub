@@ -567,6 +567,7 @@ def matrix_path(root: pathlib.Path, project: str) -> pathlib.Path | None:
 RUST_OWNED = (
     "berkit",
     "agentkit",
+    "xmlcore",
     "cardkit",
     "piv-card",
     "vcxtoolkit",

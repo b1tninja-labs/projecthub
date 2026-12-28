@@ -838,6 +838,17 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, availability not checked",
         (),
     ),
+    # xmlcore: registered 2026-12-27 at the owner's request, a Rust crate moved out of samlkit that day.
+    # Untiered and unsequenced; it depends on nothing. samlkit, its one user, is not registered, so no arrow.
+    "xmlcore": (
+        "Library",
+        0,
+        0,
+        "xmlcore",
+        "a strict reader for a bounded subset of XML 1.0 with namespaces and a writer that escapes by construction, in Rust with no dependencies and no I/O; not a conforming XML processor on purpose, the W3C conformance suite has not been run against it, publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-27; https://github.com/b1tninja-labs/xmlcore, private); name free on crates.io that day, PyPI not checked, not reserved",
+        (),
+    ),
     "obdlink-re": (
         "Reference",
         0,
