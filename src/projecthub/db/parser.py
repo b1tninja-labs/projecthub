@@ -563,6 +563,7 @@ def matrix_path(root: pathlib.Path, project: str) -> pathlib.Path | None:
 # no pyproject, so shells verify never selects them.
 RUST_OWNED = (
     "berkit",
+    "agentkit",
     "cardkit",
     "piv-card",
     "vcxtoolkit",

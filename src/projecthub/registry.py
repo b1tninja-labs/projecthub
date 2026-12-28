@@ -743,6 +743,17 @@ EXTRA: dict[
         "not a PORTFOLIO.md section 3 row; fakegatt/docs/gattmirror-coupling.md (Bluetooth MX map, 2026-11-21). Kept out of RUST_OWNED while its roadmap still says the Core Specification is absent",
         ("gattmirror", "fakeobd"),
     ),
+    # agentkit: registered 2026-12-27 at the owner's request, a Rust crate. Untiered and unsequenced; no
+    # dependency arrow: cryptokit and the sshkit-proto agent messages it needs exist.
+    "agentkit": (
+        "Library",
+        0,
+        0,
+        "agentkit",
+        "a per-user key agent in Rust: the SSH agent protocol (RFC 9987) over a Unix socket with Ed25519, ECDSA and RSA keys held in memory; the Windows pipe, lifetime, confirm prompting, locking, destination constraints and token keys are not built, publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-27; local repository, no GitHub remote yet); requested name, availability not checked",
+        (),
+    ),
     "obdlink-re": (
         "Reference",
         0,
