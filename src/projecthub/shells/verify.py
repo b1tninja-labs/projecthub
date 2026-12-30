@@ -52,6 +52,13 @@ RUST_GATES = {
     "format": ["fmt", "--check"],
     "doc": ["doc", "--no-deps"],
 }
+# A plain cargo run never compiles what sits behind a feature that is off, so a crate that has one is linted,
+# tested and documented a second time with every feature on.
+RUST_FEATURE_GATES = {
+    "clippy-all": ["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"],
+    "test-all": ["test", "--all-features"],
+    "doc-all": ["doc", "--no-deps", "--all-features"],
+}
 RUST_NOT_APPLICABLE = {"mypy": "n/a (the compiler type-checks; covered by compile)"}
 RUST_LABEL = {
     "compile": "compile",
@@ -64,6 +71,45 @@ RUST_LABEL = {
 
 def is_rust_project(path: Path) -> bool:
     return (path / "Cargo.toml").is_file()
+
+
+def has_off_features(cwd: Path) -> bool:
+    """Whether the package at `cwd`, or a member of its workspace, has a feature the default build leaves off."""
+    try:
+        root = tomllib.loads((cwd / "Cargo.toml").read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return False  # cargo reports the broken manifest itself
+    manifests = [root]
+    for pattern in root.get("workspace", {}).get("members", []):
+        for member in cwd.glob(pattern):
+            try:
+                text = (member / "Cargo.toml").read_text(encoding="utf-8")
+                manifests.append(tomllib.loads(text))
+            except (OSError, tomllib.TOMLDecodeError):
+                continue
+    return any(_has_off_feature(manifest) for manifest in manifests)
+
+
+def _has_off_feature(manifest: dict) -> bool:
+    features = manifest.get("features", {})
+    enabled: set[str] = set()
+    pending = ["default"]
+    while pending:
+        name = pending.pop()
+        if name not in enabled:
+            enabled.add(name)
+            pending += features.get(name, [])
+    if set(features) - enabled:
+        return True
+    # An optional dependency nothing names with `dep:` is a feature of the same name.
+    named = {value for values in features.values() for value in values}
+    return any(
+        isinstance(spec, dict)
+        and spec.get("optional")
+        and f"dep:{name}" not in named
+        and name not in enabled
+        for name, spec in manifest.get("dependencies", {}).items()
+    )
 
 
 def run_cargo(
@@ -97,9 +143,11 @@ def verify_rust(cwd: Path, runner=run_cargo) -> list[tuple[str, str, str, str]]:
     """Run the Rust gates on one project, print its status line, and return the failures."""
     failures = []
     results = []
-    for gate, args in RUST_GATES.items():
+    gates = [(RUST_LABEL[gate], args) for gate, args in RUST_GATES.items()]
+    if has_off_features(cwd):
+        gates += RUST_FEATURE_GATES.items()
+    for label, args in gates:
         code, out, err = runner(args, cwd)
-        label = RUST_LABEL[gate]
         results.append(f"{label}={'OK' if code == 0 else 'FAIL'}")
         if code != 0:
             failures.append((cwd.name, label, out, err))

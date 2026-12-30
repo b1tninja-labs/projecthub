@@ -8,6 +8,9 @@ projects are created once and are then owned by their repository, unlike the man
     python -m projecthub shells rust new my-crate --dest D:/code [--bin] [--workspace] [--description TEXT]
     python -m projecthub shells verify --rust D:/code/my-crate
 
+When a manifest has a feature the default build leaves off, `verify --rust` also runs clippy, test and doc with
+`--all-features` (`clippy-all`, `test-all`, `doc-all` in its status line).
+
 ## Choices
 
 - Edition 2024 and `rust-version = "1.85"`: the Edition Guide lists 1.85.0 as the release version of the
