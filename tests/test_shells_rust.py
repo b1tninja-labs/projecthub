@@ -272,6 +272,31 @@ def test_verify_rust_reports_each_gate_and_the_not_applicable_one(tmp_path, caps
     assert [(f[1], f[3]) for f in failures] == [("clippy", "boom")]
 
 
+@pytest.mark.parametrize(
+    ("manifest", "expected"),
+    [
+        ('[features]\ndefault = ["std"]\nstd = []\n', False),
+        ('[features]\ndefault = ["std"]\nstd = []\nsim = ["std"]\n', True),
+        ('[dependencies]\nx = { version = "1", optional = true }\n', True),
+        ('[features]\ndefault = ["x"]\nx = []\n', False),
+    ],
+)
+def test_verify_rust_runs_all_features_when_one_is_off(tmp_path, manifest, expected):
+    member = tmp_path / "crates" / "a"
+    member.mkdir(parents=True)
+    (tmp_path / "Cargo.toml").write_text('[workspace]\nmembers = ["crates/*"]\n')
+    (member / "Cargo.toml").write_text(manifest)
+    calls = []
+
+    def runner(args, cwd):
+        calls.append(args)
+        return (0, "", "")
+
+    verify.verify_rust(tmp_path, runner)
+    assert (["test", "--all-features"] in calls) is expected
+    assert ["test"] in calls
+
+
 def test_main_rust_needs_cargo_and_a_manifest(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(verify.shutil, "which", lambda name: None)
     assert verify.main(["--rust", str(tmp_path)]) == 2
