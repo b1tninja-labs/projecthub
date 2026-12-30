@@ -858,6 +858,15 @@ EXTRA: dict[
         "not a PORTFOLIO.md section 3 row; obd-bridge and fakeobd cite it (Bluetooth MX map, 2026-11-21)",
         (),
     ),
+    # Registered 2026-12-30. An application, not a protocol library; local only until the owner publishes it.
+    "p25scribe": (
+        "Service",
+        0,
+        0,
+        "p25scribe",
+        "transcription and review of recorded P25 radio calls",
+        "PORTFOLIO.md s3 (registered 2026-12-30)",
+    ),
 }
 
 
