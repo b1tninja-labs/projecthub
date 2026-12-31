@@ -849,6 +849,17 @@ EXTRA: dict[
         "PORTFOLIO.md s3 (registered 2026-12-27; https://github.com/b1tninja-labs/xmlcore, private); name free on crates.io that day, PyPI not checked, not reserved",
         (),
     ),
+    # codeckit: registered 2026-12-31 at the owner's request for a project dedicated to H.264, a Rust crate with
+    # one feature per codec. Untiered and unsequenced; no dependency arrow. rdpkit is the intended consumer.
+    "codeckit": (
+        "Library",
+        0,
+        0,
+        "codeckit",
+        "sans-I/O, no_std codecs in Rust, H.264 behind the h264 feature; nothing implemented, and the H.264 Recommendation is not yet readable through primarysource, publish = false",
+        "PORTFOLIO.md s3 (registered 2026-12-31; local repository, no GitHub remote); the name codeckit is taken on crates.io (0.1.1, checked that day)",
+        (),
+    ),
     "obdlink-re": (
         "Reference",
         0,
