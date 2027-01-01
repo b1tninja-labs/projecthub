@@ -568,7 +568,7 @@ RUST_OWNED = (
     "berkit",
     "agentkit",
     "xmlcore",
-    "codeckit",
+    "h264kit",
     "cardkit",
     "piv-card",
     "vcxtoolkit",
