@@ -184,7 +184,11 @@ EXTRA: dict[
         "initrdkit",
         "examine, assemble and create Linux initramfs images",
         "PORTFOLIO.md s3 and s10 (registered 2027-01-01; https://github.com/b1tninja-labs/initrdkit, public)",
-        ("archivekit", "kmodkit", "elfobjkit",),
+        (
+            "archivekit",
+            "kmodkit",
+            "elfobjkit",
+        ),
     ),
     "kmodkit": (
         "Library",
