@@ -761,6 +761,17 @@ EXTRA: dict[
         "not a PORTFOLIO.md section 3 row; obd-bridge and fakeobd cite it (Bluetooth MX map, 2026-11-21)",
         (),
     ),
+    # quickit: registered 2027-01-01 at the owner's request, a Rust crate beside the Python quicmux. Untiered and
+    # unsequenced; no dependency arrow: its path dependency, tlskit, exists and is public.
+    "quickit": (
+        "Library",
+        0,
+        0,
+        "quickit",
+        "QUIC in Rust: a sans-I/O transport, client and server, over tlskit's handshake engines; tried against aioquic only, publish = false",
+        "PORTFOLIO.md s3 (registered 2027-01-01; https://github.com/b1tninja-labs/quickit); obligation matrix is quickit/ROADMAP.md, read because the name is in RUST_OWNED",
+        (),
+    ),
 }
 
 
