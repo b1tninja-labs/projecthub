@@ -541,6 +541,7 @@ HAND_OWNED = (
     "ctapkit",
     "webauthnkit",
     "projecthub",
+    "initrdkit",
 )
 
 
@@ -584,6 +585,10 @@ RUST_OWNED = (
     "rdpkit",
     "wasihost",
     "sspikit",
+    "kmodkit",
+    "elfobjkit",
+    "ucodekit",
+    "busykit",
 )
 # Where a project keeps rows besides its matrix file: glob patterns relative to the project directory. The
 # matrix file then holds only what spans the fragments. A project absent here has one matrix file.
